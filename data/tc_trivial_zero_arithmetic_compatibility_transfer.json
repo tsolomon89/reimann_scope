@@ -4,7 +4,7 @@
   "epic_id": "EPIC-TC-042",
   "parent_subgate": "SUBGATE-TC-043A",
   "proposed_branch": "task/tc-066-trivial-zero-arithmetic-compatibility-transfer",
-  "generated_at_utc": "2026-12-26T22:21:46.675962+00:00",
+  "generated_at_utc": "2026-12-26T22:33:35.141686+00:00",
   "circle_constant_convention": "tau_exclusively",
   "execution_and_certification_status": "CERTIFIED_COMPLETE_NO_UNRESOLVED_CONFLICTS",
   "completion_outcome_code": "TRIVIAL_ZERO_ARITHMETIC_COMPATIBILITY_TRANSFER_CERTIFIED_SUBGATE_OPEN",
@@ -19,10 +19,10 @@
     "protocol_id": "TC066-TRIVIAL-ZERO-ARITHMETIC-COMPATIBILITY-TRANSFER-PROTOCOL-V1",
     "protocol_registration_commit": "75282808fbcebd8e71d999f117c6ddb18fbb423d",
     "protocol_sha256": "ce5d3c34519fb68c42737a06d46a058ea2c732b41fa0a91c4449d42cb8d74ef8",
-    "formal_producing_git_commit": "1c767f9e01d77c85c7c10ad6f1f9373409d83af7",
-    "numerical_producing_git_commit": "75282808fbcebd8e71d999f117c6ddb18fbb423d",
-    "validation_git_commit": "75282808fbcebd8e71d999f117c6ddb18fbb423d",
-    "formal_build_report_hash": "47c22391078d68ca8e83b7a2cf5134a96664a4f27519ea5e14e92ab77cf0c144"
+    "formal_producing_git_commit": "240886ab42889aeff9514e5fb97c955817dd5b2e",
+    "numerical_producing_git_commit": "749051cc66725d55c4b7e0b677fd70d2ce951f6a",
+    "validation_git_commit": "749051cc66725d55c4b7e0b677fd70d2ce951f6a",
+    "formal_build_report_hash": "3608e003dd98b139396df394cd10465c5c67d99b67abff35a54ec6ff75b5a4ce"
   },
   "section_1_protocols_and_upstream_preservation": {
     "component_epistemic_map": {
@@ -21054,8 +21054,8 @@
       "custom_axiom_count": 0,
       "banned_circle_tokens": [],
       "uses_mathlib_riemannZeta_deriv": true,
-      "formal_build_report_synced": false,
-      "formal_build_report_total_theorems": 845
+      "formal_build_report_synced": true,
+      "formal_build_report_total_theorems": 852
     },
     "parent_subgate": "SUBGATE-TC-043A",
     "parent_subgate_status": "OPEN",
