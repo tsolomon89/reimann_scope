@@ -1,0 +1,594 @@
+{
+  "protocol_id": "TC066-TRIVIAL-ZERO-ARITHMETIC-COMPATIBILITY-TRANSFER-PROTOCOL-V1",
+  "schema_version": "1.0.0",
+  "task_id": "TASK-TC-066",
+  "epic_id": "EPIC-TC-042",
+  "parent_subgate": "SUBGATE-TC-043A",
+  "preregistration_stage": "FROZEN_BEFORE_ANY_TC066_UNSEEN_VALIDATION_EVALUATION",
+  "circle_constant_convention": "tau_exclusively",
+  "grade_variable_convention": "K, J in A_R = Qbar cap R reserved strictly for real-algebraic geometric grades; a_K = tau^K; z = x + i*y complex coordinate; X, Y > 0 analytic scales; real log shift t = K * log(tau) distinct from K",
+  "identifier_disambiguation": {
+    "H_0_star": "Section 7 transformed autocorrelation kernel H_0^*(v) := v^(-5/4) * h_0(v^(-1/2)) = sum_{i=0}^6 c_i * (1 + v)^(-5/2 - i), implemented under distinct identifier eval_H0_star_arb / H_0_star; strictly distinct from Mellin transform H_0(z) = F_tau(1/2 + z) * F_tau(1/2 - z).",
+    "f_physical": "Section 5A physical even test function f(v) := |v|^(-1/2) * h_0(|v|) (extended at 0 by limit f(0) = 0), with f_K(v) := a_K^(-1/2) * f(v / a_K) and dual-lattice Fourier transform (F_tau f)(w) := int_R f(v) exp(-i * tau * v * w) dv."
+  },
+  "baseline_provenance": {
+    "worktree_base_commit": "07395ed226b654c6902c4470891175203f68ea39",
+    "accepted_tc065r_delivered_tip": "e493a6525139025d14ccdf71aa9d2f347ec27463",
+    "immutable_legacy_baseline": "82643cafd605492233c6c1e992b78c2c30d45f13",
+    "preserved_upstream_protocols": {
+      "TC-061": {
+        "protocol_id": "TC061-MIXED-ARITHMETIC-COVARIANCE-PROTOCOL-V1",
+        "registration_commit": "bc2f9f709f868ef02981600873dfa0c05da0ba0c",
+        "protocol_sha256": "c892c4c5a1ff2a60a11fa499b2d2bc017e01f0426e4aa8feef5880aaff8a70eb"
+      },
+      "TC-062": {
+        "protocol_id": "TC062-JOINT-PRIME-DILATION-SIGNED-REMAINDER-PROTOCOL-V1",
+        "registration_commit": "4961b03130bf1f353570a0e9c62ede4e1a2bf27d",
+        "protocol_sha256": "d56fbd30df9d8adf01ff41d0f207d06092a941fa79f593ef6c61382b72fc32df"
+      },
+      "TC-063": {
+        "protocol_id": "TC063-DYADIC-CHAIN-CORRELATION-REGULARITY-PROTOCOL-V1",
+        "registration_commit": "767ff30dcd605e82f7d855fb0b86ee59919eceb8",
+        "protocol_sha256": "a5ced83b7aede12e5bcfc4c146a0edb57f7a668ad773098bff44c71e2471edff"
+      },
+      "TC-064": {
+        "protocol_id": "TC064-SQUAREFREE-CORE-CORRELATION-PROTOCOL-V1",
+        "registration_commit": "6bc3f8b604cf989f5feb631c7418cf875a6de601",
+        "protocol_sha256": "44fab01b3fa1f0982c0b56740bd459a3a6838cce862ed396321e909adb7fe967"
+      },
+      "TC-065": {
+        "protocol_id": "TC065-SCALAR-FEATURE-COMPENSATION-PROTOCOL-V1",
+        "registration_commit": "bcddccf451e33486db42d013d1a645c319cb3bd8",
+        "protocol_sha256": "2d1e9e5758f7f5a0192ee68d6251a801065dae78c2a2344632780e3a5ead10e7"
+      }
+    },
+    "upstream_file_hashes_sha256_lf": {
+      "data/tc_mixed_arithmetic_covariance.json": "1dd8e539645f933c1fc6055f32a5dba4d4bef51a1a67d8ee35a9cdf81bfd49bc",
+      "data/tc_joint_prime_dilation_signed_remainder.json": "88e1e3afb1d8ef91fbc2fab6aa5e9e0e0d05f357c214c210fdbe669c163a2a14",
+      "data/tc_dyadic_chain_correlation_regularity.json": "637aad7dfcf723d6d9b0b7ac2659467422218a1fca9a892aa5a2fe73f17f83eb",
+      "data/tc_squarefree_core_correlation.json": "df2deab900a4d7be310ec357241ed8dca5673019591832ef0cfbe768680c731e",
+      "data/tc_scalar_feature_compensation_protocol.json": "89946c9463204f9c579e07a4a9022e87260507c6f31bdbc6b04ad6ede053735e",
+      "data/tc_scalar_feature_compensation.json": "db4332fd0a986bcb23b0e8a363936542a317bff252dd411b5f09f9c5d256adef",
+      "data/tc_canonical_theta_correlation_bound.json": "fd41176e28f12b264a906cfcbf0a1655537d6f5990bcb963807c4136e8febd53",
+      "data/tc_faithful_tau_arithmetic_spectral_realization.json": "28c4f257b5c356745fbde25a810fd50b063e3ffaea7d4717a8cd7e4d40acfb16",
+      ".agents/corpus_map/legacy_claim_manifest.json": "9f60c9d86cbd3c9be356c665dec4259ec495c713dd3f409cbd3e73de106de77d",
+      "tc/scalar_feature_compensation.py": "001b4edbc4583637e6b7950d45c6191da939d5b20f808733bab43c593771be9b",
+      "formal/RiemannScope/ScalarFeatureCompensation.lean": "d13ce3c339868e47303f2deb29a0fba58453f9949d3edf3d68f22a03356fe4b0"
+    }
+  },
+  "prior_exposure_separation": {
+    "strict_disjointness_rule": "All values explicitly noted in the TC-066 task specification or benchmarked during Phase 1 formulation are strictly classified as SEEN_DIAGNOSTICS and excluded from fresh unseen validation schedules.",
+    "seen_d_m_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      16,
+      32,
+      64,
+      128
+    ],
+    "seen_d_8_diagnostic_cutoff_P_max": 10000,
+    "seen_D_m_indices": [
+      0,
+      1,
+      2,
+      4,
+      8
+    ],
+    "seen_S_h_K_grades": [
+      "0",
+      "1",
+      "-1",
+      "sqrt(2)"
+    ],
+    "seen_S_h_indices": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "seen_section5_grades": [
+      "0",
+      "1",
+      "-1"
+    ],
+    "seen_section6_N_values": [
+      10,
+      50,
+      100,
+      160,
+      640
+    ],
+    "seen_section6_reciprocal_denominators_k": [
+      1,
+      2,
+      10
+    ],
+    "seen_section7_W_scales_X": [
+      "1",
+      "2",
+      "5",
+      "10"
+    ],
+    "seen_section7_circularity_z_points": [
+      "4",
+      "5",
+      "6",
+      "4+3i",
+      "7/2+5i"
+    ]
+  },
+  "error_budget_policy": {
+    "mandatory_separate_channels": [
+      "truncation_error",
+      "quadrature_error",
+      "cancellation_error",
+      "precision_error",
+      "matrix_error"
+    ],
+    "arb_serialization_standard": "256-bit minimum outward-rounded FLINT/Arb balls with exact 3-representation validation (lower_dec, upper_dec, arb_ball_str, mid_float, rad_float_outward); elevated working precisions (512-bit for d_m slopes and Bessel K evaluations; 1024-bit for D_m Pascal forward-difference tables) to absorb binomial cancellation and avoid FLINT 0.6.0 bessel_k crossover band s in [0.35*prec, 0.70*prec].",
+    "unconditional_tail_formulas": {
+      "d_m_prime_power_tail": "0 <= sum_{p^k > P_max} (1 - p^(-2k))^m * p^(-3k)/k <= 1 / (2 * P_max^2)",
+      "D_m_prime_power_tail": "0 <= sum_{p^k > P_max} Lambda(p^k) * p^(-3k) * (1 - p^(-2k))^m <= (2*log(P_max) + 1) / (4 * P_max^2)",
+      "D_m_slope_series_tail_T_r": "0 <= T_r(m, L) <= (1 / (4 * (m + 1))) * sum_{j=1}^{m+1} 1 / (L + j) <= min(1 / (4 * (L + 1)), (1 / (4 * (m + 1))) * log(1 + (m + 1) / L))",
+      "D_m_slope_series_tail_T_mu": "0 <= T_mu(m, L) <= (1 / (2 * (L + 1))) * sum_{p^k <= P_0} (1 - p^(-2k))^(m + L + 1) / (k * p^k) + (2 * log(P_0) + 1) / (4 * P_0^2)",
+      "physical_lattice_tail_Theta_d": "|2 * a_K^(-1/2) * sum_{n > N_phys} f(d * n / a_K)| <= (92193 / 32768) * a_K^(5/2) / (d^3 * N_phys^2)",
+      "dual_lattice_tail_Theta_d": "For S_cut >= 50 and L_cut = ceil(S_cut / h_s) with h_s = tau * a_K / d, s_start = h_s * (L_cut + 1) > 50: sum_{l > L_cut} |(F_tau f)(a_K * l / d)| <= 0.0055 * s_start^(15/2) * exp(-s_start) / (1 - exp(-0.85 * h_s))",
+      "W_X_direct_tail": "For n > P_max with n / X >= 9, -(81/64)*(X/n)^3 <= (X/n)^(-1/2)*h_0(n/X) < 0, giving exact negative tail enclosure in [-(81/64)*X^(5/2)*(2*log(P_max)+1)/(4*P_max^2), 0]; for general n / X > 0, |tail| <= (92193/32768)*X^(5/2)*(2*log(P_max)+1)/(4*P_max^2).",
+      "W_X_pochhammer_tail": "|sum_{m > M_poch} ((b)_m / m!) * q^m * D_m| <= (1/2) * [(1 - q)^(-b) - sum_{m=0}^{M_poch} ((b)_m / m!) * q^m]",
+      "spectral_B_gN_tail": "Unconditional |delta_rho| <= 1/2 double-Abel bound |eta_N(rho) * eta_N(1-rho)| <= (N+1)^(-1) * (1/2 + |rho|/(4*(N+1)) + |rho|*(|rho|+1)/(4*N)) * (1/2 + |1-rho|/(4*(N+1)) + |1-rho|*(|1-rho|+1)/(4*N)) combined with TC-042 unconditional Stirling + Backlund-Rosser RvM tail on |gamma_rho| > 100."
+    }
+  },
+  "unseen_validation_schedule": {
+    "section_3_separate_actions_and_binomial_control": {
+      "commutation_and_log_deriv_tuples": [
+        {
+          "id": "S3-C1",
+          "K": "1/3",
+          "J": "2/3",
+          "z_re": "3/2",
+          "z_im": "2"
+        },
+        {
+          "id": "S3-C2",
+          "K": "-1/3",
+          "J": "3/4",
+          "z_re": "2",
+          "z_im": "5"
+        },
+        {
+          "id": "S3-C3",
+          "K": "2/3",
+          "J": "-1/2",
+          "z_re": "5/4",
+          "z_im": "7"
+        },
+        {
+          "id": "S3-C4",
+          "K": "sqrt(2)/2",
+          "J": "-1/3",
+          "z_re": "7/4",
+          "z_im": "-3"
+        },
+        {
+          "id": "S3-C5",
+          "K": "-sqrt(2)/2",
+          "J": "5/4",
+          "z_re": "3",
+          "z_im": "4"
+        }
+      ],
+      "zero_multiplicity_extension_checks": {
+        "genuine_zeta_zero_index": 1,
+        "synthetic_multiplicities": [
+          2,
+          3,
+          4
+        ],
+        "grades_K_J": [
+          [
+            "1/3",
+            "2/3"
+          ],
+          [
+            "-1/3",
+            "3/4"
+          ]
+        ]
+      },
+      "binomial_signed_measure_control": {
+        "grades_K": [
+          "1/3",
+          "-1/3",
+          "2/3",
+          "3/4",
+          "-1/2"
+        ],
+        "moments_m": [
+          3,
+          5,
+          7,
+          11,
+          15
+        ],
+        "measure_families": [
+          "discrete_signed_atoms_4pt",
+          "smooth_oscillatory_cos_tau_u_minus_half",
+          "arithmetic_mu_minus_r_du_truncated_P200"
+        ]
+      }
+    },
+    "section_4_trivial_zero_slopes_and_dm_Dm": {
+      "S_h_K_unseen_grades": [
+        "1/3",
+        "-1/3",
+        "2/3",
+        "-2/3",
+        "sqrt(3)/2",
+        "-sqrt(3)/2"
+      ],
+      "S_h_K_unseen_h_indices": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        12
+      ],
+      "d_m_unseen_indices": [
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        19,
+        24,
+        30,
+        48,
+        72,
+        96
+      ],
+      "d_m_prime_power_cutoff_P_max": 100000,
+      "d_m_slope_prec_bits": 512,
+      "d_m_measure_prec_bits": 256,
+      "D_m_unseen_indices": [
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        19,
+        24,
+        30,
+        40
+      ],
+      "D_m_prime_power_cutoff_P_max": 100000,
+      "D_m_slope_series_L_max": 450,
+      "D_m_tail_split_P_0": 90,
+      "D_m_pascal_prec_bits": 1024
+    },
+    "section_5_sublattices_dual_poisson_refinements_and_compensation": {
+      "F_tau_f_independent_quadrature_w_points": [
+        "1/4",
+        "3/4",
+        "5/4",
+        "7/4",
+        "5/2"
+      ],
+      "bessel_prec_bits": 512,
+      "unseen_grades_K": [
+        "1/3",
+        "-1/3",
+        "2/3",
+        "-2/3",
+        "3/4",
+        "-3/4",
+        "sqrt(2)/2",
+        "-sqrt(2)/2"
+      ],
+      "theta_d_values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10
+      ],
+      "prime_power_pairs": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          1
+        ]
+      ],
+      "physical_cutoffs_N_phys": [
+        500,
+        1500
+      ],
+      "dual_cutoffs_S_cut": [
+        55,
+        80
+      ],
+      "two_prime_refinements": [
+        {
+          "p": 2,
+          "k": 1,
+          "q": 3,
+          "l": 1
+        },
+        {
+          "p": 2,
+          "k": 2,
+          "q": 3,
+          "l": 1
+        },
+        {
+          "p": 3,
+          "k": 1,
+          "q": 5,
+          "l": 1
+        },
+        {
+          "p": 2,
+          "k": 1,
+          "q": 5,
+          "l": 1
+        }
+      ],
+      "three_prime_refinement": {
+        "primes_powers": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ]
+      },
+      "refinement_and_mobius_grades_K": [
+        "1/3",
+        "-1/3",
+        "2/3",
+        "-2/3"
+      ],
+      "divisor_sum_D_max": 200,
+      "mobius_recovery_d_values": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "mobius_recovery_M_max": 120,
+      "single_sum_dual_W_grades_K": [
+        "1/3",
+        "-1/3",
+        "2/3",
+        "-2/3",
+        "3/4",
+        "-3/4"
+      ],
+      "single_sum_dual_W_Q_max": 200,
+      "pnt_escape_M_schedule": [
+        20,
+        50,
+        100,
+        200
+      ],
+      "pnt_escape_test_v_values": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "reflected_pair_compensation_tuples": [
+        {
+          "id": "S5C-R1",
+          "delta": "1/8",
+          "gamma_zero_index": 1,
+          "K": "1/3"
+        },
+        {
+          "id": "S5C-R2",
+          "delta": "1/6",
+          "gamma_zero_index": 2,
+          "K": "-2/3"
+        },
+        {
+          "id": "S5C-R3",
+          "delta": "1/4",
+          "gamma_zero_index": 3,
+          "K": "sqrt(2)/2"
+        },
+        {
+          "id": "S5C-R4",
+          "delta": "-3/10",
+          "gamma_zero_index": 4,
+          "K": "3/4"
+        }
+      ]
+    },
+    "section_6_sampling_proposal_obstruction": {
+      "self_duality_v_points": [
+        "1/3",
+        "3/4",
+        "3/2"
+      ],
+      "self_duality_t_shifts": [
+        "1/2",
+        "-3/4"
+      ],
+      "mellin_quadrature_checks": [
+        {
+          "N": 7,
+          "z_re": "3/4",
+          "z_im": "2"
+        },
+        {
+          "N": 13,
+          "z_re": "1/2",
+          "z_im": "5"
+        },
+        {
+          "N": 19,
+          "z_re": "5/4",
+          "z_im": "-3"
+        }
+      ],
+      "alternating_tail_unseen_N_values": [
+        15,
+        30,
+        60,
+        120,
+        240,
+        480
+      ],
+      "rational_grade_continuity_N": 15,
+      "rational_grade_continuity_denom_bound": 10000,
+      "physical_series_taylor_order_H": 5,
+      "physical_reciprocal_unseen_k_values": [
+        3,
+        4,
+        5,
+        7,
+        12
+      ],
+      "sampler_L1_unseen_t_values": [
+        "-4",
+        "-2",
+        "-1",
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "eta_factor_nonvanishing_unseen_xi_values": [
+        "0",
+        "1",
+        "5",
+        "17/2",
+        "50"
+      ]
+    },
+    "section_7_downstream_H0_star_and_circularity": {
+      "W_X_unseen_scales": [
+        "5/4",
+        "3/2",
+        "7/4",
+        "9/4",
+        "5/2",
+        "3"
+      ],
+      "W_X_direct_P_max": 100000,
+      "W_X_pochhammer_M_max": 650,
+      "circularity_unseen_z_points": [
+        {
+          "id": "S7-Z1",
+          "z_re": "9/2",
+          "z_im": "0"
+        },
+        {
+          "id": "S7-Z2",
+          "z_re": "7",
+          "z_im": "0"
+        },
+        {
+          "id": "S7-Z3",
+          "z_re": "7/2",
+          "z_im": "2"
+        },
+        {
+          "id": "S7-Z4",
+          "z_re": "4",
+          "z_im": "5"
+        },
+        {
+          "id": "S7-Z5",
+          "z_re": "9/2",
+          "z_im": "-3"
+        },
+        {
+          "id": "S7-Z6",
+          "z_re": "11/2",
+          "z_im": "4"
+        }
+      ],
+      "circularity_M_max": 350
+    },
+    "section_8_controls": {
+      "general_base_b_values": [
+        "2",
+        "3",
+        "e",
+        "5"
+      ],
+      "general_base_K_values": [
+        "1/3",
+        "2/3"
+      ],
+      "reflected_offline_quartet": {
+        "delta": "1/5",
+        "gamma_zero_index": 1,
+        "K_test_values": [
+          "-4",
+          "-2",
+          "0",
+          "2",
+          "4"
+        ]
+      },
+      "altered_large_prime_liouville_control": {
+        "P_0_cutoff": 13,
+        "unseen_Y_scales": [
+          24,
+          48,
+          96
+        ]
+      }
+    }
+  },
+  "stopping_and_acceptance_rules": {
+    "subgate_status_start": "OPEN",
+    "rh_proved_start": false,
+    "global_energy_improvement_claimed_start": false,
+    "finite_inference_guard": "Certified Arb enclosures establish exact identities, finite bounds, and counterexample witnesses on declared domains; they never prove universal asymptotic bounds or RH.",
+    "overlap_requirement": "Every independent two-way verification (slope vs prime-power measure, physical vs dual Poisson sum, inclusion-exclusion vs joint coprime dual lattice, direct W(X) vs signed Pochhammer series, series vs log[((z-1)/z) zeta(z)]) must produce strictly overlapping 256-bit+ outward-rounded Arb enclosures with all error budgets charged separately."
+  },
+  "protocol_sha256": "ce5d3c34519fb68c42737a06d46a058ea2c732b41fa0a91c4449d42cb8d74ef8"
+}

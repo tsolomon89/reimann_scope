@@ -150,6 +150,7 @@ REQUIRED_FORMAL_SOURCES = [
     "formal/RiemannScope/DyadicChainCorrelationRegularity.lean",
     "formal/RiemannScope/SquarefreeCoreCorrelation.lean",
     "formal/RiemannScope/ScalarFeatureCompensation.lean",
+    "formal/RiemannScope/TrivialZeroArithmeticCompatibility.lean",
 ]
 
 
