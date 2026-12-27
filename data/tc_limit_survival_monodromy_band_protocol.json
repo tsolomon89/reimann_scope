@@ -1,0 +1,614 @@
+{
+  "protocol_id": "TC066R-LIMIT-SURVIVAL-MONODROMY-BAND-PROTOCOL-V1",
+  "schema_version": "1.0.0",
+  "task_id": "TASK-TC-066R",
+  "epic_id": "EPIC-TC-042",
+  "parent_subgate": "SUBGATE-TC-043A",
+  "preregistration_stage": "FROZEN_BEFORE_ANY_TC066R_UNSEEN_VALIDATION_EVALUATION",
+  "circle_constant_convention": "tau_exclusively",
+  "grade_variable_convention": "K, J in A_R = Qbar cap R reserved strictly for real-algebraic geometric grades; a_K = tau^K; z = x + i*y complex coordinate; X, Y > 0 analytic scales; distinct identifier H_0_star / eval_H0_star_arb for transformed kernel never colliding with Mellin H_0.",
+  "identifier_disambiguation": {
+    "H_0_star": "Transformed autocorrelation kernel H_0^*(v) := v^(-5/4) * h_0(v^(-1/2)) = (1/512) * sum_{i=0}^6 c_i * (1 + v)^(-5/2 - i), implemented under distinct identifier H0_STAR_COEFFS_512 / eval_H0_star_arb; strictly distinct from Mellin H_0(z).",
+    "f_physical": "Physical even test function f(t) := |t|^(-1/2) * h_0(|t|) = P(t) / (1 + t^2)^(17/2) with f(0) = 0, f(1/t) = t * f(t) for t > 0, and dual transform F(w) = (F_tau f)(w).",
+    "J_mellin": "Mellin transform J(z) := int_0^inf f(t) t^(-z) dt = F_tau(z) * F_tau(1 - z) = (1 / (256 * sqrt(tau/2))) * z^3 * (1 - z)^3 * Gamma(1 + z/2) * Gamma(1 + (1 - z)/2), holomorphic on -2 < Re(z) < 3 with triple zeros at z = 0 and z = 1 and J(z) != 0 on 0 < Re(z) < 1.",
+    "U_V_indexing": "Hilbert space l^2(Z_{>=1}, 1/n) pairing <a, b> = sum_{n>=1} a(n) conj(b(n)) / n; (Ua)(m) = 1_{p|m} a(m/p) and (Vb)(n) = b(p*n)/p for n >= 1. Note (V Lambda)(1) = (log p)/p != 0, so D(V Lambda, z) = (log p)/(p * (1 - p^(-z))) sums over n >= 1, while G_{Ua}(X) = (1/p) G_a(X/p) holds identically for n >= 1 (and for n >= 2 iff a(1) = 0, as for Lambda)."
+  },
+  "baseline_provenance": {
+    "worktree_base_commit": "9c4b4d6196979e0bf02d642feaf95207d83796b7",
+    "accepted_tc066_merged_main_commit": "9c4b4d6196979e0bf02d642feaf95207d83796b7",
+    "accepted_tc066_branch_tip": "8b8ec0722c0020c25fd3bb7c260cea1f47160057",
+    "immutable_legacy_baseline": "82643cafd605492233c6c1e992b78c2c30d45f13",
+    "preserved_upstream_protocols": {
+      "TC-061": {
+        "protocol_id": "TC061-MIXED-ARITHMETIC-COVARIANCE-PROTOCOL-V1",
+        "registration_commit": "bc2f9f709f868ef02981600873dfa0c05da0ba0c",
+        "protocol_sha256": "c892c4c5a1ff2a60a11fa499b2d2bc017e01f0426e4aa8feef5880aaff8a70eb"
+      },
+      "TC-062": {
+        "protocol_id": "TC062-JOINT-PRIME-DILATION-SIGNED-REMAINDER-PROTOCOL-V1",
+        "registration_commit": "4961b03130bf1f353570a0e9c62ede4e1a2bf27d",
+        "protocol_sha256": "d56fbd30df9d8adf01ff41d0f207d06092a941fa79f593ef6c61382b72fc32df"
+      },
+      "TC-063": {
+        "protocol_id": "TC063-DYADIC-CHAIN-CORRELATION-REGULARITY-PROTOCOL-V1",
+        "registration_commit": "767ff30dcd605e82f7d855fb0b86ee59919eceb8",
+        "protocol_sha256": "a5ced83b7aede12e5bcfc4c146a0edb57f7a668ad773098bff44c71e2471edff"
+      },
+      "TC-064": {
+        "protocol_id": "TC064-SQUAREFREE-CORE-CORRELATION-PROTOCOL-V1",
+        "registration_commit": "6bc3f8b604cf989f5feb631c7418cf875a6de601",
+        "protocol_sha256": "44fab01b3fa1f0982c0b56740bd459a3a6838cce862ed396321e909adb7fe967"
+      },
+      "TC-065": {
+        "protocol_id": "TC065-SCALAR-FEATURE-COMPENSATION-PROTOCOL-V1",
+        "registration_commit": "bcddccf451e33486db42d013d1a645c319cb3bd8",
+        "protocol_sha256": "2d1e9e5758f7f5a0192ee68d6251a801065dae78c2a2344632780e3a5ead10e7"
+      },
+      "TC-066": {
+        "protocol_id": "TC066-TRIVIAL-ZERO-ARITHMETIC-COMPATIBILITY-TRANSFER-PROTOCOL-V1",
+        "registration_commit": "75282808fbcebd8e71d999f117c6ddb18fbb423d",
+        "protocol_sha256": "ce5d3c34519fb68c42737a06d46a058ea2c732b41fa0a91c4449d42cb8d74ef8"
+      }
+    },
+    "upstream_file_hashes_sha256_lf": {
+      "data/tc_mixed_arithmetic_covariance.json": "1dd8e539645f933c1fc6055f32a5dba4d4bef51a1a67d8ee35a9cdf81bfd49bc",
+      "data/tc_joint_prime_dilation_signed_remainder.json": "88e1e3afb1d8ef91fbc2fab6aa5e9e0e0d05f357c214c210fdbe669c163a2a14",
+      "data/tc_dyadic_chain_correlation_regularity.json": "637aad7dfcf723d6d9b0b7ac2659467422218a1fca9a892aa5a2fe73f17f83eb",
+      "data/tc_squarefree_core_correlation.json": "df2deab900a4d7be310ec357241ed8dca5673019591832ef0cfbe768680c731e",
+      "data/tc_scalar_feature_compensation_protocol.json": "89946c9463204f9c579e07a4a9022e87260507c6f31bdbc6b04ad6ede053735e",
+      "data/tc_scalar_feature_compensation.json": "db4332fd0a986bcb23b0e8a363936542a317bff252dd411b5f09f9c5d256adef",
+      "data/tc_canonical_theta_correlation_bound.json": "fd41176e28f12b264a906cfcbf0a1655537d6f5990bcb963807c4136e8febd53",
+      "data/tc_faithful_tau_arithmetic_spectral_realization.json": "28c4f257b5c356745fbde25a810fd50b063e3ffaea7d4717a8cd7e4d40acfb16",
+      "data/tc_trivial_zero_arithmetic_compatibility_transfer_protocol.json": "caa13004247d3fe5654f0911ac0ca181797bbca29a037ac52a45239dfc5f21d4",
+      "data/tc_trivial_zero_arithmetic_compatibility_transfer.json": "cb5593dc72bbd4491174dbbda54e28ea4c5297799bb96cc7d10bc93cab10070d",
+      ".agents/corpus_map/legacy_claim_manifest.json": "9f60c9d86cbd3c9be356c665dec4259ec495c713dd3f409cbd3e73de106de77d",
+      "tc/scalar_feature_compensation.py": "001b4edbc4583637e6b7950d45c6191da939d5b20f808733bab43c593771be9b",
+      "formal/RiemannScope/ScalarFeatureCompensation.lean": "d13ce3c339868e47303f2deb29a0fba58453f9949d3edf3d68f22a03356fe4b0",
+      "tc/trivial_zero_arithmetic_compatibility_transfer.py": "23a7ab344919ffe20f81608f5146d376da7748bc6ecb5908335d1865b01b5b80",
+      "formal/RiemannScope/TrivialZeroArithmeticCompatibility.lean": "95f2a0ccdcddad60a6a5ef8f2607434e01662aaf52ea81fcf7d76a7625c147b8"
+    }
+  },
+  "prior_exposure_separation": {
+    "strict_disjointness_rule": "All parameters explicitly appearing in the 7-page research note (27 Dec 2026), TC-066, or Phase 1 swarm benchmarks (#68, #69, #70, #72, #73) are strictly classified as SEEN_DIAGNOSTICS and excluded from every FRESH_UNSEEN validation schedule.",
+    "seen_page2_monodromy_N": 4000,
+    "seen_page2_monodromy_radius": "31/100",
+    "seen_page2_monodromy_n": [
+      8,
+      12,
+      13,
+      169
+    ],
+    "seen_page2_Q6_rational_root_n": [
+      1,
+      2,
+      3,
+      6
+    ],
+    "seen_page3_rational_collision_base": 13,
+    "seen_page3_rational_collision_pairs": [
+      [
+        0,
+        13
+      ],
+      [
+        1,
+        169
+      ]
+    ],
+    "seen_page5_d": 13,
+    "seen_page5_band_center": "1/13",
+    "seen_page5_band_halfwidth": "1/200",
+    "seen_page5_X_M_rows": [
+      {
+        "X": "1/tau",
+        "M": 2048,
+        "note_finite": "-0.001054939823",
+        "note_limit": "-0.001054939822"
+      },
+      {
+        "X": "1",
+        "M": 8192,
+        "note_finite": "-0.000122910476",
+        "note_limit": "-0.000122910345"
+      },
+      {
+        "X": "tau",
+        "M": 32768,
+        "note_finite": "0.000553167678",
+        "note_limit": "0.000553164330"
+      }
+    ],
+    "seen_page6_L_triples": [
+      [
+        2,
+        12,
+        "3"
+      ],
+      [
+        3,
+        15,
+        "2"
+      ],
+      [
+        5,
+        10,
+        "4"
+      ]
+    ],
+    "seen_page7_dirichlet_inverse_n_range": [
+      1,
+      199
+    ],
+    "seen_page7_curve_X_values": [
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "seen_page7_fixed_X_sweep": 16,
+    "seen_tc066_W_scales_X": [
+      "1",
+      "2",
+      "5",
+      "10"
+    ],
+    "seen_W_log_mellin_Y_values": [
+      "1",
+      "2"
+    ]
+  },
+  "error_budget_policy": {
+    "mandatory_separate_channels": [
+      "truncation_error",
+      "quadrature_error",
+      "cancellation_error",
+      "precision_error",
+      "matrix_error"
+    ],
+    "arb_serialization_standard": "256-bit minimum outward-rounded FLINT/Arb balls with exact 3-representation validation (lower_dec, upper_dec, arb_ball_str, mid_float, rad_float_outward); elevated 384-bit or 512-bit working precision where Bessel K or monodromy cancellation requires tighter margin.",
+    "unconditional_tail_formulas": {
+      "page2_monodromy_uniform_tail": "For |X| <= R and n > N >= 2*R with r = R/(N+1) <= 1/2: |sum_{n>N} (a(n)/n) f(X/n)| <= C * C_f(r) * R^2 * (2*log(N) + 1) / (4*N^2), where C_f(r) = Q_abs(r^2)/(1 - r^2)^(17/2) <= C_f(1/2) = (31363119/262144)*(4/3)^(17/2) < 1380; moreover for any closed loop gamma_n inside |X| < N+1, the tail T_{a,N} is holomorphic on |X| < N+1 so M(n) T_{a,N} = T_{a,N} identically (zero monodromy truncation error).",
+      "page3_mellin_G_Lambda_tails": "For Re(z) = x in (1, 3): Fubini prime-power tail |int_0^inf (G_Lambda - G_{Lambda,P}) X^(-z) dX| <= J_abs(x) * ((x-1)*log(P) + 1) / ((x-1)^2 * P^(x-1)); small-X tail on [0, X_min] bounded by (81/64) * (-zeta'(3)/zeta(3)) * X_min^(3-x) / (3-x); large-X tail of G_{Lambda,P} on [X_max, inf) with X_max >= 10*P bounded by (81/64) * (sum_{n<=P} Lambda(n)*n^2) * X_max^(-2-x) / (2+x).",
+      "page5_windowed_bump_and_poisson_tails": "Compact bump cutoff |t| in [1 - eps, 1] has |chi(t)| <= exp(1 - 1/(2*eps)); Poisson remainder |sqrt(X)*(S_{d,M} - S_{1,M}) - 2*(g(d/X) - g(1/X))| <= 4*(1 + d^(-k)) * (X^k * ||H^(k)||_{L^1} / tau^k) * M^(3/2 - k) / (k - 3/2) using unconditional |c_M(n)| <= d(n) <= 2*sqrt(n) and k-fold integration by parts.",
+      "page6_E_b_exact_and_tail": "|eta(z)| <= (log 2) / max(1, z) for all z > 0; |E_b(t)| <= (2*log 2) * sigma_{-1/2}(b) * t^(-1/2) for all t > 0 and squarefree b >= 1; in exact (u, r) sum for E_b(t), tail r > R_cut is bounded by sum_{u|b} (1/u) * (log 2) / R_cut.",
+      "page6_7_mellin_analytic_strip_trap": "For W_log(Y), W(Y), and B(X) evaluated on vertical line Re(z) = -1 (so Re(1/2 - z) = 3/2 > 1, strip |Im(u)| <= d = 2/5 keeping Re(s_z) in [1.1, 1.9] > 1): discretization error bounded by Trefethen-Weideman Poisson strip theorem exp(-tau*d/h)/(1 - exp(-tau*d/h)) * (I_+ + I_-), and |u| > U tail bounded via elementary Binet Gamma bound |Gamma(x+i*y)| <= sqrt(tau)*(x^2+y^2)^((x-1/2)/2)*exp(-tau*y/4 + 1/(6*y)) and direct Dirichlet triangle inequality on Re(s) >= 1.1 > 1 (zero zero-free or convexity input).",
+      "page7_bidirectional_B_W_series_tails": "For N >= ceil(9*X/2), every n > N satisfies X/n <= 2/9 so |W(X/n)| <= (81/64)*(-zeta'(3)/zeta(3))*(X/n)^(5/2) and |B(X/n)| <= c*(81/64)*(-zeta'(3)/zeta(3))*A(3)*(X/n)^(5/2), giving unconditional O(X^(5/2)/(2*N^2)) tails for both B(X) = c*sum (a(n)/sqrt(n))*W(X/n) and W(X) = (1/c)*sum (b(n)/sqrt(n))*B(X/n).",
+      "page7_tier1_elementary_cutoff_bound": "|B_M(X) - B(X)| <= (16*log(2)/3) * zeta(3/2) * C_log * (X / sqrt(M)) for all X, M > 0, where C_log = sup_{Y>0} |W_log(Y)| / min(Y^(5/2), Y^(-5/2)) <= 1.283 (unconditional, zero zero-free input)."
+    }
+  },
+  "unseen_validation_schedule": {
+    "page1_decisive_comparison": {
+      "primes": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "critical_zero_indices": [
+        1,
+        2,
+        3
+      ],
+      "synthetic_offline_zeros": [
+        {
+          "x": "13/20",
+          "y": "14134725/1000000"
+        },
+        {
+          "x": "18/25",
+          "y": "21022040/1000000"
+        },
+        {
+          "x": "7/20",
+          "y": "25010858/1000000"
+        }
+      ]
+    },
+    "page2_monodromy_recovery": {
+      "unseen_primes": [
+        5,
+        7,
+        11,
+        17,
+        23,
+        29
+      ],
+      "unseen_prime_powers": [
+        9,
+        16,
+        25,
+        27,
+        49,
+        121,
+        125
+      ],
+      "unseen_composites": [
+        6,
+        10,
+        14,
+        15,
+        21,
+        30,
+        105
+      ],
+      "unseen_loop_radii": [
+        "1/4",
+        "1/3"
+      ],
+      "unseen_cutoffs_N": [
+        1000,
+        3000
+      ],
+      "cauchy_circle_radius_X0": "1/2",
+      "monodromy_prec_bits": 384
+    },
+    "page3_mixed_grade_and_mellin_invariance": {
+      "mixed_rational_grades_K": [
+        "0",
+        "1/2",
+        "-1/3"
+      ],
+      "branch_separation_N_max": 40,
+      "mixed_monodromy_recovery_targets": [
+        {
+          "K": "0",
+          "n": 5
+        },
+        {
+          "K": "0",
+          "n": 7
+        },
+        {
+          "K": "1/2",
+          "n": 5
+        },
+        {
+          "K": "1/2",
+          "n": 9
+        },
+        {
+          "K": "-1/3",
+          "n": 7
+        },
+        {
+          "K": "-1/3",
+          "n": 11
+        }
+      ],
+      "unseen_rational_base_collisions": [
+        {
+          "base": 5,
+          "K0": 0,
+          "n0": 5,
+          "K1": 1,
+          "n1": 25
+        },
+        {
+          "base": 7,
+          "K0": 0,
+          "n0": 7,
+          "K1": 1,
+          "n1": 49
+        }
+      ],
+      "mellin_direct_quad_z_points": [
+        {
+          "re": "9/4",
+          "im": "2"
+        },
+        {
+          "re": "5/2",
+          "im": "3"
+        },
+        {
+          "re": "11/4",
+          "im": "5"
+        },
+        {
+          "re": "5/2",
+          "im": "-4"
+        }
+      ],
+      "mellin_direct_P_max": 4000,
+      "J_nonvanishing_critical_strip_points": [
+        {
+          "re": "1/4",
+          "im": "7"
+        },
+        {
+          "re": "3/4",
+          "im": "11"
+        },
+        {
+          "re": "3/5",
+          "im": "19"
+        }
+      ],
+      "J_nonvanishing_zero_indices": [
+        1,
+        2,
+        3
+      ],
+      "finite_prime_removal_sets": [
+        [
+          2
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          7,
+          11,
+          13
+        ]
+      ],
+      "finite_prime_test_zero_indices": [
+        1,
+        2,
+        3
+      ],
+      "finite_prime_offline_points": [
+        {
+          "re": "13/20",
+          "im": "14134725/1000000"
+        },
+        {
+          "re": "7/20",
+          "im": "21022040/1000000"
+        }
+      ]
+    },
+    "page4_U_V_reversal_obstruction": {
+      "unseen_primes": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "hilbert_support_N_max": 30,
+      "G_Ua_unseen_scales_X": [
+        "3/5",
+        "7/4",
+        "11/3"
+      ],
+      "D_V_Lambda_test_z_points": [
+        {
+          "re": "3/2",
+          "im": "4"
+        },
+        {
+          "re": "2",
+          "im": "7"
+        },
+        {
+          "re": "5/2",
+          "im": "-3"
+        }
+      ],
+      "witness_critical_zero_indices": [
+        1,
+        2,
+        3
+      ],
+      "witness_synthetic_offline_zeros": [
+        {
+          "re": "13/20",
+          "im": "14134725/1000000",
+          "multiplicities": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "re": "18/25",
+          "im": "21022040/1000000",
+          "multiplicities": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "page5_windowed_dual_lattice_limit": {
+      "unseen_cases": [
+        {
+          "id": "P5-U1",
+          "d": 5,
+          "w_center": "1/5",
+          "w_halfwidth": "1/100",
+          "scales_X": [
+            "2/3",
+            "3/2"
+          ],
+          "M_values": [
+            64,
+            128,
+            256
+          ]
+        },
+        {
+          "id": "P5-U2",
+          "d": 7,
+          "w_center": "1/7",
+          "w_halfwidth": "1/120",
+          "scales_X": [
+            "1/2",
+            "5/4"
+          ],
+          "M_values": [
+            64,
+            128,
+            256
+          ]
+        },
+        {
+          "id": "P5-U3",
+          "d": 11,
+          "w_center": "1/11",
+          "w_halfwidth": "1/180",
+          "scales_X": [
+            "3/4"
+          ],
+          "M_values": [
+            64,
+            128,
+            256
+          ]
+        }
+      ],
+      "ibp_tail_order_k": 4,
+      "bump_cutoff_eps": "1/400"
+    },
+    "page6_7_denominator_band_and_signed_cutoff": {
+      "unseen_L_exact_identity_triples": [
+        {
+          "d": 4,
+          "M": 14,
+          "X": "5/2"
+        },
+        {
+          "d": 6,
+          "M": 18,
+          "X": "7/3"
+        },
+        {
+          "d": 7,
+          "M": 16,
+          "X": "3/2"
+        },
+        {
+          "d": 9,
+          "M": 20,
+          "X": "11/4"
+        },
+        {
+          "d": 11,
+          "M": 24,
+          "X": "5/3"
+        }
+      ],
+      "unseen_E_b_squarefree_b": [
+        1,
+        2,
+        3,
+        6,
+        10,
+        15,
+        30,
+        42
+      ],
+      "unseen_E_b_t_values": [
+        "1/2",
+        "3/2",
+        "10",
+        "50",
+        "200"
+      ],
+      "E_b_r_cutoff": 400,
+      "unseen_dirichlet_inverse_n_range": [
+        200,
+        320
+      ],
+      "euler_product_prime_cutoff": 10000,
+      "unseen_B_M_collapse_pairs": [
+        {
+          "X": "3",
+          "M": 10
+        },
+        {
+          "X": "5",
+          "M": 14
+        },
+        {
+          "X": "7",
+          "M": 18
+        },
+        {
+          "X": "9",
+          "M": 22
+        }
+      ],
+      "unseen_W_log_asymptotic_Y": [
+        "1/10",
+        "1/3",
+        "3/2",
+        "5",
+        "25",
+        "100",
+        "400"
+      ],
+      "mellin_pole_transfer_zero_indices": [
+        1,
+        2,
+        3
+      ],
+      "mellin_pole_transfer_M_values": [
+        12,
+        24
+      ],
+      "unseen_bidirectional_B_W_scales_X": [
+        "3/2",
+        "3",
+        "7/2",
+        "7",
+        "11",
+        "15"
+      ],
+      "bidirectional_series_N_min": 1200,
+      "mellin_trap_c": -1,
+      "mellin_trap_d_strip": "2/5",
+      "mellin_trap_h": "1/20",
+      "mellin_trap_U": 48,
+      "unseen_signed_cutoff_curve_X_values": [
+        3,
+        6,
+        12,
+        24,
+        48,
+        96,
+        192,
+        384,
+        768
+      ],
+      "unseen_signed_cutoff_fixed_X": 24,
+      "unseen_signed_cutoff_fixed_X_M_values": [
+        24,
+        48,
+        96,
+        192,
+        384,
+        768,
+        1536,
+        3072
+      ],
+      "two_variable_barrier_2B_scales_X": [
+        "3",
+        "7",
+        "11"
+      ],
+      "two_variable_barrier_2B_zero_indices": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "gate_honesty_policy": {
+    "parent_subgate_status_expected": "OPEN",
+    "tc_programme_proved_expected": false,
+    "rh_proved_expected": false,
+    "global_energy_improvement_claimed_expected": false,
+    "signed_cutoff_power_saving_unconditional_proved_expected": false
+  },
+  "protocol_sha256": "1124f7a66a7f61015ac438673e70bf26379db71048d742b9aaa86565c4f273cc"
+}
