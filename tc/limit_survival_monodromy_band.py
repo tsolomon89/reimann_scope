@@ -4777,6 +4777,8 @@ def verify_section_7_lean_audit_and_honest_gates(
     all_pass = bool(
         lean_audit["exists"] is True
         and lean_audit["static_clean"] is True
+        and lean_audit["present_in_formal_build_report"] is True
+        and lean_audit["formal_build_report_status"] == "passed"
         and int(lean_audit.get("theorem_or_lemma_count", 0)) >= 7
         and lean_audit["sorry_count"] == 0
         and lean_audit["admit_count"] == 0
@@ -5124,11 +5126,13 @@ def validate_tc066r_artifact_fail_closed(
         ):
             raise ValueError(f"Page 7 Tier 1 bound violated at X=24, M={r['M']}")
 
-    # Section 7 Lean static audit checks (fail-closed on exists, static_clean, theorem count >= 7)
+    # Section 7 Lean static audit checks (fail-closed on exists, static_clean, build_report sync, theorem count >= 7)
     lean_a = artifact["section_7"]["lean_module_audit"]
     if (
         lean_a.get("exists") is not True
         or lean_a.get("static_clean") is not True
+        or lean_a.get("present_in_formal_build_report") is not True
+        or lean_a.get("formal_build_report_status") != "passed"
         or int(lean_a.get("theorem_or_lemma_count", 0)) < 7
         or lean_a.get("sorry_count") != 0
         or lean_a.get("admit_count") != 0

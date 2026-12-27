@@ -4,12 +4,13 @@
 - **Parent Gate / Epic**: `SUBGATE-TC-043A` / `EPIC-TC-042`
 - **Role / File Owner**: `@analytic-lit` (Analytic Obstruction, Downstream & Literature Researcher)
 - **Main Review Counterpart**: [`TC_066R_LIMIT_SURVIVAL_MONODROMY_AND_DENOMINATOR_BAND.md`](./TC_066R_LIMIT_SURVIVAL_MONODROMY_AND_DENOMINATOR_BAND.md) (Pages 1–5 + direct `TC-066` repairs + §6 integration)
-- **Status**: `ROUND_2_SYNCED` (Pages 6–7 proofs passed Round 1 `@math-auditor` audit `#81`; synchronized with Round 1 passed Lean 4 formalization [`LimitSurvivalMonodromyBand.lean`](../../formal/RiemannScope/LimitSurvivalMonodromyBand.lean) `#88`/`#90`, frozen Commit 1 protocol `4a36012171f4f51dcf97e423b0e328b45b0bbb0e` `protocol_sha256` `1124f7a66a7f61015ac438673e70bf26379db71048d742b9aaa86565c4f273cc`, and certified 256-bit+ outward Arb enclosures from `data/tc_limit_survival_monodromy_band.json`; final `formal/build_report.json` hash to be anchored after Commit Checkpoint #2)
+- **Status**: `ROUND_2_FINAL_READY` (Pages 6–7 proofs passed Round 1 `@math-auditor` audit `#81`; Round 2 Pre-Commit-2 audit passed `#100`; synchronized with Commit 1 frozen protocol `4a36012171f4f51dcf97e423b0e328b45b0bbb0e`, Commit 2 Lean/producer `510beebe1169e8bdf2b94c9c83b473eb55201a47`, Commit 3 clean `formal/build_report.json` `d9f249a74a5d8f861cd129ec3a84e4240d272952` [`report_hash` `827418b36eb83bbc6f0b52f7daae3b816dc339d87975fadce0568050140d7cea`, `859` theorems], and regenerated certified 256-bit+ Arb artifact `data/tc_limit_survival_monodromy_band.json` LF SHA-256 `26979b791826568b8825e42b0765de34645686d6a31f9ca308b34c40c9d84c46`)
 - **Separated Governance Flags**:
   - `SUBGATE-TC-043A`: **`OPEN`**
   - `tc_programme_proved`: **`false`**
   - `rh_proved`: **`false`**
   - `global_energy_improvement_claimed`: **`false`**
+  - `signed_cutoff_power_saving_unconditional_proved`: **`false`**
 - **Circle Constant & Notation Contract**: Exclusive use of the full-turn circle constant $\tau$ throughout all prose and formulas ($\zeta(2) = \tau^2/24$, Mellin inversion prefactor $\frac{1}{\tau i}$, half-turn $\tau/2$, zero bare half-turn tokens). Grades are reserved for $K, J \in \mathbb{A}_{\mathbb{R}} := \overline{\mathbb{Q}} \cap \mathbb{R}$; positive analytic scales are $X, Y > 0$; $t > 0$ denotes the real dyadic cutoff argument $M/b$ of Page 6 (distinct from grade $K$ and real log shifts); the Möbius function is written $\mu_{\mathrm{Mob}}$; the divisor-sum arithmetic function $\sigma_{-1/2}(b) := \sum_{u \mid b} u^{-1/2}$ is never written with $\tau$.
 - **Immutability Guarantee**: All accepted upstream `TC-061`–`TC-066` protocols and data artifacts (`data/tc_trivial_zero_arithmetic_compatibility_transfer*.json`, etc.) remain byte-for-byte untouched.
 
@@ -559,8 +560,10 @@ The Pages 6–7 algebraic, Dirichlet-inversion, boundedness, entirety, and barri
 
 ### 7.2 Certified Arb Provenance & Consistency Verification
 
-- **Frozen Protocol (Commit Checkpoint #1)**: `4a36012171f4f51dcf97e423b0e328b45b0bbb0e` (`data/tc_limit_survival_monodromy_band_protocol.json`, canonical `protocol_sha256` `1124f7a66a7f61015ac438673e70bf26379db71048d742b9aaa86565c4f273cc`, audited PASS in `#79`).
-- **Certified Artifact**: `data/tc_limit_survival_monodromy_band.json` (`1,876` certified 256-bit+ outward Arb balls, `122` 5-channel separate error budgets, `0/1,876` ball failures independently verified in `#91`; exact Round 2 post-`build_formal.py` SHA-256 to be recorded upon Commit Checkpoint #3).
+- **Frozen Protocol (Commit Checkpoint #1)**: `4a36012171f4f51dcf97e423b0e328b45b0bbb0e` (`data/tc_limit_survival_monodromy_band_protocol.json`, canonical `protocol_sha256` `1124f7a66a7f61015ac438673e70bf26379db71048d742b9aaa86565c4f273cc`, file LF SHA-256 `1ca7593a6376e95c5ca92465a28f9f6748e017f55546338f5d504b578d5aa385`, audited PASS in `#79`).
+- **Producer + Lean Commit (Commit Checkpoint #2)**: `510beebe1169e8bdf2b94c9c83b473eb55201a47` (`LimitSurvivalMonodromyBand.lean` LF SHA-256 `b60c4d2ae586d5d164a3840d14aaf98361da6a41eb61400fd4aa27310a2f413f`).
+- **Clean Formal Build Report (Commit Checkpoint #3)**: `d9f249a74a5d8f861cd129ec3a84e4240d272952` (`formal/build_report.json`, LF SHA-256 `73a1b43633286ef83b641bab420168e9deeed0c5c18472f6766695489b4b4443`, `report_hash` `827418b36eb83bbc6f0b52f7daae3b816dc339d87975fadce0568050140d7cea`, `producing_git_commit = 510beebe1169e8bdf2b94c9c83b473eb55201a47`, `project_theorem_declarations_compiled = 859`, `certification.verify_formal_build_report` = `(True, 'verified')`).
+- **Regenerated Certified Artifact**: `data/tc_limit_survival_monodromy_band.json` (LF SHA-256 `26979b791826568b8825e42b0765de34645686d6a31f9ca308b34c40c9d84c46`, `git_head_commit = d9f249a74a5d8f861cd129ec3a84e4240d272952`, `present_in_formal_build_report = True`, `formal_build_report_status = "passed"`, `1,876` certified 256-bit+ outward Arb balls, `122` 5-channel separate error budgets, `28/28` fail-closed artifact mutations passing).
 - **Document Consistency Check**: All `131` `tc-enclosure` tags in this document are verified against `data/tc_limit_survival_monodromy_band.json` via `tc.limit_survival_monodromy_band.verify_tc066r_review_document_consistency` (`verified = True`, `0` tag mismatches, `0` untagged numeric intervals, `0` banned half-turn tokens, `0` guardrail errors).
 
 ### 7.3 Separated Governance Decisions
@@ -569,3 +572,4 @@ The Pages 6–7 algebraic, Dirichlet-inversion, boundedness, entirety, and barri
 2. **TC Cross-Grade Programme**: **`OPEN` (`tc_programme_proved = false`)**
 3. **Riemann Hypothesis**: **`rh_proved = false`**
 4. **Global Energy Improvement**: **`global_energy_improvement_claimed = false`**
+5. **Unconditional Signed-Cutoff Power Saving Below $3/8$**: **`signed_cutoff_power_saving_unconditional_proved = false`**

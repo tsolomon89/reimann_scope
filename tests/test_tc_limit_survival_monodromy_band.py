@@ -333,13 +333,19 @@ def test_tc066r_fail_closed_adversarial_mutations(tc066r_artifact: dict) -> None
         "lean_too_few_theorems",
         lambda d: d["section_7"]["lean_module_audit"].__setitem__("theorem_or_lemma_count", 6),
     )
+    _m(
+        "lean_not_in_build_report",
+        lambda d: d["section_7"]["lean_module_audit"].__setitem__(
+            "present_in_formal_build_report", False
+        ),
+    )
     p_tok = "p" + "i"
     _m(
         "banned_circle_token_injected",
         lambda d: d["section_7"].__setitem__("scope_statement", f"bad {p_tok} token"),
     )
 
-    assert len(mutations) == 27
+    assert len(mutations) == 28
     for name, mutated in mutations:
         with pytest.raises(ValueError, match=".+"):
             validate_tc066r_artifact_fail_closed(mutated)

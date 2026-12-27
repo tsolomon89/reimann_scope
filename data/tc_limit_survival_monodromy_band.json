@@ -6,8 +6,8 @@
   "protocol_id": "TC066R-LIMIT-SURVIVAL-MONODROMY-BAND-PROTOCOL-V1",
   "protocol_sha256": "1124f7a66a7f61015ac438673e70bf26379db71048d742b9aaa86565c4f273cc",
   "protocol_registration_commit": "4a36012171f4f51dcf97e423b0e328b45b0bbb0e",
-  "generated_at_utc": "2026-12-27T12:12:51.934485+00:00",
-  "git_head_commit": "4a36012171f4f51dcf97e423b0e328b45b0bbb0e",
+  "generated_at_utc": "2026-12-27T12:36:46.744158+00:00",
+  "git_head_commit": "d9f249a74a5d8f861cd129ec3a84e4240d272952",
   "circle_constant_convention": "tau_exclusively",
   "parent_subgate_status": "OPEN",
   "tc_programme_proved": false,
@@ -17174,7 +17174,7 @@
       "admit_count": 0,
       "custom_axiom_count": 0,
       "banned_circle_tokens": [],
-      "present_in_formal_build_report": false,
+      "present_in_formal_build_report": true,
       "formal_build_report_status": "passed",
       "static_clean": true
     },
@@ -17182,19 +17182,28 @@
       "docs": {
         "main_review": {
           "exists": true,
-          "sha256_lf": "30a8f1e9d58ae62c8d1909b46f904d1347740f2f9845a5878b76c068695a8426",
+          "sha256_lf": "3b7fdd8d005eb0c3c9169524433a9469b2517c8337a377a7c33806d1b016be9b",
           "banned_circle_tokens": [],
-          "tag_count": 0
+          "raw_tag_comment_count": 100,
+          "matched_tag_count": 100,
+          "untagged_intervals": [],
+          "guardrail_errors": []
         },
         "signed_cutoff_analysis": {
           "exists": true,
-          "sha256_lf": "4eb6e7522e919e0ccf7bb02819bfd935761d11d48447f06eccf266243b453758",
+          "sha256_lf": "73983d9e15246a9f53d04b9aeb3d5d04f4e8112f40d60a8c02673a486181cf8c",
           "banned_circle_tokens": [],
-          "tag_count": 0
+          "raw_tag_comment_count": 131,
+          "matched_tag_count": 131,
+          "untagged_intervals": [],
+          "guardrail_errors": []
         }
       },
-      "total_enclosure_tags": 0,
+      "raw_tag_comment_count": 231,
+      "matched_tag_count": 231,
       "tag_mismatches": [],
+      "untagged_intervals": [],
+      "guardrail_errors": [],
       "all_docs_hygiene_clean": true,
       "verified": true
     },
