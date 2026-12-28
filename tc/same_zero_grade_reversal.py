@@ -4146,6 +4146,9 @@ def audit_tc067_lean_module(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
     in_report = False
     report_status = "absent"
     report_hash_matches = False
+    report_hash = ""
+    producing_git_commit = ""
+    project_theorems_compiled = 0
     lean_sha = _sha256_lf(lean_path)
     report_path = repo_root / "formal" / "build_report.json"
     if report_path.exists():
@@ -4156,6 +4159,11 @@ def audit_tc067_lean_module(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
                 in_report = True
                 report_status = str(rep.get("status", "unknown"))
                 report_hash_matches = bool(str(hashes[TC067_LEAN_REL]) == lean_sha)
+                report_hash = str(rep.get("report_hash", ""))
+                producing_git_commit = str(rep.get("producing_git_commit", ""))
+                project_theorems_compiled = int(
+                    rep.get("project_theorem_declarations_compiled", 0)
+                )
         except Exception:
             report_status = "parse_error"
 
@@ -4179,6 +4187,9 @@ def audit_tc067_lean_module(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
         "present_in_formal_build_report": in_report,
         "formal_build_report_hash_matches": report_hash_matches,
         "formal_build_report_status": report_status,
+        "formal_build_report_hash": report_hash,
+        "formal_build_report_producing_commit": producing_git_commit,
+        "project_theorem_declarations_compiled": project_theorems_compiled,
         "static_clean": static_clean,
     }
 
@@ -4418,7 +4429,7 @@ def verify_tc067_review_document_consistency(
 def verify_section_7_lean_audit_and_honest_gates(
     proto: Dict[str, Any],
     repo_root: Path = REPO_ROOT,
-    require_formal_build_report: bool = False,
+    require_formal_build_report: bool = True,
 ) -> Dict[str, Any]:
     """Section 7: Live Lean 4 static audit, review document hygiene check, and honest open-gate status."""
     lean_audit = audit_tc067_lean_module(repo_root=repo_root)
@@ -4459,6 +4470,7 @@ def verify_section_7_lean_audit_and_honest_gates(
             and lean_audit["present_in_formal_build_report"] is True
             and lean_audit.get("formal_build_report_hash_matches") is True
             and lean_audit["formal_build_report_status"] == "passed"
+            and int(lean_audit.get("project_theorem_declarations_compiled", 0)) >= 865
         )
 
     all_pass = bool(lean_ok and review_hygiene["all_docs_hygiene_clean"] and gates_match)
@@ -4512,7 +4524,7 @@ def _count_arb_balls_and_budgets(obj: Any) -> Tuple[int, int]:
 def build_tc067_artifact(
     protocol_path: Path = TC067_PROTOCOL_PATH,
     repo_root: Path = REPO_ROOT,
-    require_formal_build_report: bool = False,
+    require_formal_build_report: bool = True,
 ) -> Dict[str, Any]:
     """Execute the full TC-067 certified Arb verification pipeline and return the JSON-ready artifact."""
     proto = json.loads(protocol_path.read_text(encoding="utf-8"))
@@ -4623,7 +4635,7 @@ def audit_all_serialized_arb_balls_in_tc067_artifact(artifact: Dict[str, Any]) -
 def validate_tc067_artifact_fail_closed(
     artifact: Dict[str, Any],
     repo_root: Path = REPO_ROOT,
-    require_formal_build_report: bool = False,
+    require_formal_build_report: bool = True,
 ) -> Dict[str, Any]:
     """Comprehensive fail-closed validator enforcing EVERY provenance, schema, Arb ball 3-rep,
     5-channel error budget, exact Fraction numerical relation across all sections, Lean hygiene,
@@ -4888,6 +4900,7 @@ def validate_tc067_artifact_fail_closed(
         lean_a.get("present_in_formal_build_report") is not True
         or lean_a.get("formal_build_report_hash_matches") is not True
         or lean_a.get("formal_build_report_status") != "passed"
+        or int(lean_a.get("project_theorem_declarations_compiled", 0)) < 865
     ):
         raise ValueError("Section 7 Lean formal/build_report.json verification failed")
 
@@ -4921,9 +4934,9 @@ def validate_tc067_artifact_fail_closed(
 
 
 def main() -> None:
-    artifact = build_tc067_artifact(require_formal_build_report=False)
+    artifact = build_tc067_artifact(require_formal_build_report=True)
     val_summary = validate_tc067_artifact_fail_closed(
-        artifact, require_formal_build_report=False
+        artifact, require_formal_build_report=True
     )
     serialized = json.dumps(artifact, indent=2, ensure_ascii=True) + "\n"
     TC067_ARTIFACT_PATH.write_text(serialized, encoding="utf-8", newline="\n")

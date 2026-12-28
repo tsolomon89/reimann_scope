@@ -177,13 +177,17 @@ def test_tc067_live_section_4b_and_4c_spot_checks() -> None:
 def test_tc067_artifact_full_integrity_and_fail_closed_validation(
     tc067_artifact: dict,
 ) -> None:
-    """Verify full fail-closed validation of data/tc_same_zero_grade_reversal.json."""
+    """Verify full fail-closed validation of data/tc_same_zero_grade_reversal.json (including formal/build_report.json)."""
     summary = validate_tc067_artifact_fail_closed(
-        tc067_artifact, require_formal_build_report=False
+        tc067_artifact, require_formal_build_report=True
     )
     assert summary["validated"] is True
     assert summary["certified_arb_ball_count"] >= 400
     assert tc067_artifact["all_mathematical_and_numerical_checks_pass"] is True
+    assert tc067_artifact["section_7"]["lean_module_audit"]["present_in_formal_build_report"] is True
+    assert tc067_artifact["section_7"]["lean_module_audit"]["formal_build_report_hash_matches"] is True
+    assert tc067_artifact["section_7"]["lean_module_audit"]["formal_build_report_status"] == "passed"
+    assert tc067_artifact["section_7"]["lean_module_audit"]["project_theorem_declarations_compiled"] == 865
     assert tc067_artifact["parent_subgate_status"] == "OPEN"
     assert tc067_artifact["secondary_obligation_status"] == "OPEN"
     assert tc067_artifact["tc_programme_proved"] is False
@@ -337,6 +341,15 @@ def test_tc067_adversarial_fail_closed_artifact_mutations(tc067_artifact: dict) 
             "0.5",
         )
 
+    def m_s7_lean_build_hash(a: dict) -> None:
+        a["section_7"]["lean_module_audit"]["formal_build_report_hash_matches"] = False
+
+    def m_s7_lean_build_absent(a: dict) -> None:
+        a["section_7"]["lean_module_audit"]["present_in_formal_build_report"] = False
+
+    def m_s7_lean_build_theorems_low(a: dict) -> None:
+        a["section_7"]["lean_module_audit"]["project_theorem_declarations_compiled"] = 859
+
     mutations.extend(
         [
             ("m_subgate", m_subgate),
@@ -373,20 +386,17 @@ def test_tc067_adversarial_fail_closed_artifact_mutations(tc067_artifact: dict) 
             ("m_s2_seen_page4", m_s2_seen_page4),
             ("m_s4b_boundary_drift", m_s4b_boundary_drift),
             ("m_s4c_v1_eu_tail", m_s4c_v1_eu_tail),
+            ("m_s7_lean_build_hash", m_s7_lean_build_hash),
+            ("m_s7_lean_build_absent", m_s7_lean_build_absent),
+            ("m_s7_lean_build_theorems_low", m_s7_lean_build_theorems_low),
         ]
     )
-    assert len(mutations) == 34
+    assert len(mutations) == 37
     for name, fn in mutations:
         mutated = copy.deepcopy(tc067_artifact)
         fn(mutated)
         with pytest.raises(ValueError, match=r".+"):
-            validate_tc067_artifact_fail_closed(mutated, require_formal_build_report=False)
-
-    # Also verify require_formal_build_report=True fails closed when present_in_formal_build_report is False
-    m_br = copy.deepcopy(tc067_artifact)
-    m_br["section_7"]["lean_module_audit"]["present_in_formal_build_report"] = False
-    with pytest.raises(ValueError, match=r"formal/build_report\.json"):
-        validate_tc067_artifact_fail_closed(m_br, require_formal_build_report=True)
+            validate_tc067_artifact_fail_closed(mutated, require_formal_build_report=True)
 
 
 def test_tc067_review_document_consistency_positive_and_adversarial(
