@@ -152,6 +152,7 @@ REQUIRED_FORMAL_SOURCES = [
     "formal/RiemannScope/ScalarFeatureCompensation.lean",
     "formal/RiemannScope/TrivialZeroArithmeticCompatibility.lean",
     "formal/RiemannScope/LimitSurvivalMonodromyBand.lean",
+    "formal/RiemannScope/SameZeroGradeReversal.lean",
 ]
 
 
