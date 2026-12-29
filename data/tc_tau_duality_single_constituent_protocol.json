@@ -1,0 +1,670 @@
+{
+  "protocol_id": "TC068-TAU-DUALITY-SINGLE-CONSTITUENT-PROTOCOL-V1",
+  "schema_version": "1.0.0",
+  "task_id": "TASK-TC-068",
+  "epic_id": "EPIC-TC-042",
+  "parent_subgate": "SUBGATE-TC-043A",
+  "secondary_open_obligation": "OBL-CT-001A",
+  "preregistration_stage": "FROZEN_BEFORE_ANY_TC068_UNSEEN_VALIDATION_EVALUATION",
+  "circle_constant_convention": "tau_exclusively",
+  "source_availability_note": "TC-067-review.pdf (6 pp, 29 Dec 2026) was NOT supplied in the workspace or attachments. All mandate formulas, controls, remaining claims, and TC-067 errata are audited directly against the task mandate and repository sources (RESEARCH_HYPOTHESIS.md, TC-066..TC-067).",
+  "grade_variable_convention": "K, J in A_R = Qbar cap R for real-algebraic geometric grades; u_K = tau^K (native) or b^K (general base b > 1); centered grade h = K - 1/2; z = x + i*y complex coordinate; continuous mark theta in R/Z; real divisor phase u in R strictly independent of K, gamma, t; altered zero height t > 0; distinct identifier H0_STAR_COEFFS_512 / eval_H0_star_arb never colliding with H_0.",
+  "identifier_disambiguation": {
+    "tau_period_vs_base": "Primitive circle period tau = ker(t -> exp(i*t)) inside angular Fourier F f(omega) = tau^(-1/2) int f(v) exp(-i*v*omega) dv and Hurwitz cos(tau*n*theta) is strictly distinguished from the grade step base b > 1.",
+    "repaired_sec2d_prefactor": "Under angular Fourier F, F(sqrt(u_K)*delta_{n*u_K})(omega) = tau^((K-1)/2)*exp(-i*n*u_K*omega) = u_{1-K}^(-1/2)*exp(-i*n*u_K*omega) (NOT tau^h*exp(-i*n*u_K*omega)).",
+    "C_V_Hurwitz": "C(z, theta) = sum_{n>=1} n^(-z)*cos(tau*n*theta), V(z, theta) = (zeta(z, theta) + zeta(z, 1-theta))/2, C_K(z, theta) = u_K^(1/2-z)*C(z, theta), V_K(z, theta) = u_K^(1/2-z)*V(z, theta), chi_plus(z) = 2*Gamma(z)*cos(tau*z/4)/sqrt(tau).",
+    "K_unit_and_K_cent": "Palindromically centred kernel K_{K,J}^{unit}(z) := K_{K,J}(z - 1/2) (holomorphic on -9/2 < Re(z) < 11/2, K_{-K,-J}^{unit}(1-z) = K_{K,J}^{unit}(z)) vs unshifted-C_u kernel K_{K,J}^{cent}(z) := (u_K*u_J)^(-1/4)*K_{K,J}(z) (holomorphic on -5 < Re(z) < 5).",
+    "F_A_stronger_control": "Completely multiplicative control F_A(z) = prod_p (1 - A(p)*p^(-z))^(-1) with B(p) = 2*(p^(-2/5) + p^(-3/5))*(1 + cos(t*log p)), A(p) = 1 - ell*B(p) for p > P (ell in {1, 2}; uniform positivity cutoffs P >= 73 for ell=1 and P >= 353 for ell=2), A(p) = 1 for p <= P (P >= 13 => A(13^j) = 1), a(n) = A(n)*Lambda(n)."
+  },
+  "baseline_provenance": {
+    "worktree_base_commit": "5ef0cf4805761a9b91d855ef3f73842c88e2a2c0",
+    "accepted_tc067_merged_main_commit": "5ef0cf4805761a9b91d855ef3f73842c88e2a2c0",
+    "accepted_tc067_branch_tip": "fda0f15733c6fec965f559b5ce5080804c0ad5ab",
+    "immutable_legacy_baseline": "82643cafd605492233c6c1e992b78c2c30d45f13",
+    "preserved_upstream_protocols": {
+      "TC-061": {
+        "protocol_id": "TC061-MIXED-ARITHMETIC-COVARIANCE-PROTOCOL-V1",
+        "registration_commit": "bc2f9f709f868ef02981600873dfa0c05da0ba0c",
+        "protocol_sha256": "c892c4c5a1ff2a60a11fa499b2d2bc017e01f0426e4aa8feef5880aaff8a70eb"
+      },
+      "TC-062": {
+        "protocol_id": "TC062-JOINT-PRIME-DILATION-SIGNED-REMAINDER-PROTOCOL-V1",
+        "registration_commit": "4961b03130bf1f353570a0e9c62ede4e1a2bf27d",
+        "protocol_sha256": "d56fbd30df9d8adf01ff41d0f207d06092a941fa79f593ef6c61382b72fc32df"
+      },
+      "TC-063": {
+        "protocol_id": "TC063-DYADIC-CHAIN-CORRELATION-REGULARITY-PROTOCOL-V1",
+        "registration_commit": "767ff30dcd605e82f7d855fb0b86ee59919eceb8",
+        "protocol_sha256": "a5ced83b7aede12e5bcfc4c146a0edb57f7a668ad773098bff44c71e2471edff"
+      },
+      "TC-064": {
+        "protocol_id": "TC064-SQUAREFREE-CORE-CORRELATION-PROTOCOL-V1",
+        "registration_commit": "6bc3f8b604cf989f5feb631c7418cf875a6de601",
+        "protocol_sha256": "44fab01b3fa1f0982c0b56740bd459a3a6838cce862ed396321e909adb7fe967"
+      },
+      "TC-065": {
+        "protocol_id": "TC065-SCALAR-FEATURE-COMPENSATION-PROTOCOL-V1",
+        "registration_commit": "bcddccf451e33486db42d013d1a645c319cb3bd8",
+        "protocol_sha256": "2d1e9e5758f7f5a0192ee68d6251a801065dae78c2a2344632780e3a5ead10e7"
+      },
+      "TC-066": {
+        "protocol_id": "TC066-TRIVIAL-ZERO-ARITHMETIC-COMPATIBILITY-TRANSFER-PROTOCOL-V1",
+        "registration_commit": "75282808fbcebd8e71d999f117c6ddb18fbb423d",
+        "protocol_sha256": "ce5d3c34519fb68c42737a06d46a058ea2c732b41fa0a91c4449d42cb8d74ef8"
+      },
+      "TC-066R": {
+        "protocol_id": "TC066R-LIMIT-SURVIVAL-MONODROMY-BAND-PROTOCOL-V1",
+        "registration_commit": "4a36012171f4f51dcf97e423b0e328b45b0bbb0e",
+        "protocol_sha256": "1124f7a66a7f61015ac438673e70bf26379db71048d742b9aaa86565c4f273cc"
+      },
+      "TC-067": {
+        "protocol_id": "TC067-SAME-ZERO-GRADE-REVERSAL-PROTOCOL-V1",
+        "registration_commit": "831ebd8dec3bda05b5fff341ef0b3c50fbd80431",
+        "protocol_sha256": "57b907ebe9dd6191c05f0529fffdbc06e9aa8ac4efeeb084d2436e3258a3ab15"
+      }
+    },
+    "upstream_file_hashes_sha256_lf": {
+      "data/tc_mixed_arithmetic_covariance.json": "1dd8e539645f933c1fc6055f32a5dba4d4bef51a1a67d8ee35a9cdf81bfd49bc",
+      "data/tc_joint_prime_dilation_signed_remainder.json": "88e1e3afb1d8ef91fbc2fab6aa5e9e0e0d05f357c214c210fdbe669c163a2a14",
+      "data/tc_dyadic_chain_correlation_regularity.json": "637aad7dfcf723d6d9b0b7ac2659467422218a1fca9a892aa5a2fe73f17f83eb",
+      "data/tc_squarefree_core_correlation.json": "df2deab900a4d7be310ec357241ed8dca5673019591832ef0cfbe768680c731e",
+      "data/tc_scalar_feature_compensation_protocol.json": "89946c9463204f9c579e07a4a9022e87260507c6f31bdbc6b04ad6ede053735e",
+      "data/tc_scalar_feature_compensation.json": "db4332fd0a986bcb23b0e8a363936542a317bff252dd411b5f09f9c5d256adef",
+      "data/tc_canonical_theta_correlation_bound.json": "fd41176e28f12b264a906cfcbf0a1655537d6f5990bcb963807c4136e8febd53",
+      "data/tc_faithful_tau_arithmetic_spectral_realization.json": "28c4f257b5c356745fbde25a810fd50b063e3ffaea7d4717a8cd7e4d40acfb16",
+      "data/tc_trivial_zero_arithmetic_compatibility_transfer_protocol.json": "caa13004247d3fe5654f0911ac0ca181797bbca29a037ac52a45239dfc5f21d4",
+      "data/tc_trivial_zero_arithmetic_compatibility_transfer.json": "cb5593dc72bbd4491174dbbda54e28ea4c5297799bb96cc7d10bc93cab10070d",
+      "data/tc_limit_survival_monodromy_band_protocol.json": "1ca7593a6376e95c5ca92465a28f9f6748e017f55546338f5d504b578d5aa385",
+      "data/tc_limit_survival_monodromy_band.json": "26979b791826568b8825e42b0765de34645686d6a31f9ca308b34c40c9d84c46",
+      "data/tc_same_zero_grade_reversal_protocol.json": "c58e19d5946f6963143a92af96cf91a532ec56a64ace43b343a466226df24385",
+      "data/tc_same_zero_grade_reversal.json": "c4207adf39edc851313c61e3b32b299e9208124a52222802d7b5aca08b6b75bc",
+      ".agents/corpus_map/legacy_claim_manifest.json": "9f60c9d86cbd3c9be356c665dec4259ec495c713dd3f409cbd3e73de106de77d",
+      "tc/scalar_feature_compensation.py": "001b4edbc4583637e6b7950d45c6191da939d5b20f808733bab43c593771be9b",
+      "formal/RiemannScope/ScalarFeatureCompensation.lean": "d13ce3c339868e47303f2deb29a0fba58453f9949d3edf3d68f22a03356fe4b0",
+      "tc/trivial_zero_arithmetic_compatibility_transfer.py": "23a7ab344919ffe20f81608f5146d376da7748bc6ecb5908335d1865b01b5b80",
+      "formal/RiemannScope/TrivialZeroArithmeticCompatibility.lean": "95f2a0ccdcddad60a6a5ef8f2607434e01662aaf52ea81fcf7d76a7625c147b8",
+      "tc/limit_survival_monodromy_band.py": "32c5c78032cd3a499c2c84308a2e8f97d1c98a4e1806ade1d5039e61eb55ed26",
+      "formal/RiemannScope/LimitSurvivalMonodromyBand.lean": "b60c4d2ae586d5d164a3840d14aaf98361da6a41eb61400fd4aa27310a2f413f",
+      "tc/same_zero_grade_reversal.py": "22beb545f93a3cf0c7d7a8faa4d1f00d643b2b299e2617923d0a61da999abfe9",
+      "formal/RiemannScope/SameZeroGradeReversal.lean": "a8d2f958057951ae2c4053bed25d5b112f379d02157852ac898f2a59c9775ffd"
+    }
+  },
+  "prior_exposure_separation": {
+    "strict_disjointness_rule": "Every numerical parameter explicitly appearing in the TASK-TC-068 mandate (including Prompt Section 7 prior checks), TC-066..TC-067, or Phase 1 swarm exploratory checks (#189, #190, #191, #192) is strictly classified as SEEN_DIAGNOSTICS and excluded from every FRESH_UNSEEN validation schedule.",
+    "seen_marks_q": [
+      2,
+      5,
+      13
+    ],
+    "seen_marks_theta": [
+      "1/2",
+      "1/5",
+      "2/5"
+    ],
+    "seen_complex_z": [
+      {
+        "z_re": "63/100",
+        "z_im": "733/100"
+      },
+      {
+        "z_re": "137/100",
+        "z_im": "11/10"
+      },
+      {
+        "z_re": "3/5",
+        "z_im": "2"
+      },
+      {
+        "z_re": "2/5",
+        "z_im": "2"
+      },
+      {
+        "z_re": "7/10",
+        "z_im": "5"
+      },
+      {
+        "z_re": "3/5",
+        "z_im": "7/10"
+      }
+    ],
+    "seen_grades_K": [
+      "1/2",
+      "1 - sqrt(2)",
+      "-1/4",
+      "3/4"
+    ],
+    "seen_centered_h": [
+      "0",
+      "2",
+      "-2"
+    ],
+    "seen_finite_k": [
+      1,
+      2,
+      3,
+      6,
+      13
+    ],
+    "seen_finite_q": [
+      2,
+      3,
+      4,
+      5,
+      8,
+      13,
+      26,
+      169
+    ],
+    "seen_finite_n": [
+      1,
+      2,
+      6,
+      13,
+      26,
+      169
+    ],
+    "seen_real_x": [
+      "37/100",
+      "1/2",
+      "63/100",
+      "3/5",
+      "3/10"
+    ],
+    "seen_real_y": [
+      "433/100"
+    ],
+    "seen_bases_b": [
+      "3",
+      "5"
+    ],
+    "seen_endpoint_indices": [
+      100000000,
+      10000000000
+    ],
+    "seen_sec2b_diverge_Q": [
+      200,
+      1000,
+      2500
+    ],
+    "seen_sec5b_j": [
+      20,
+      1000
+    ],
+    "seen_sec5c_gram": {
+      "p": 13,
+      "N": 3,
+      "M_values": [
+        2197,
+        5000
+      ]
+    },
+    "seen_sec5c_moebius_B": [
+      5
+    ],
+    "seen_sec6_FA": {
+      "P_thresholds": [
+        73,
+        353
+      ],
+      "t_values": [
+        "3/10",
+        "1/2",
+        "7/5"
+      ]
+    },
+    "seen_sec7_errata": {
+      "exceptional_prime": 23,
+      "flanking_zero_index": 1,
+      "flanking_u": "1/10"
+    }
+  },
+  "error_budget_policy": {
+    "working_precision_bits_min": 256,
+    "working_precision_bits_quadrature_and_series": 384,
+    "separate_error_channels": [
+      "truncation_tail_error_abs",
+      "quadrature_panel_error_abs",
+      "cancellation_error_abs",
+      "working_precision_rounding_abs",
+      "matrix_eigenvalue_perturbation_abs"
+    ],
+    "outward_rounding_policy": "All serialized Arb intervals use outward-rounded lower_dec, upper_dec, mid_float, and rad_float_outward verified by exact Fraction 3-rep consistency.",
+    "tail_bound_formulas": {
+      "C_cosine_dirichlet_tail": "For Re(z) = x > 1 and any real theta, |sum_{n > N_cut} n^(-z) cos(tau*n*theta)| <= sum_{n > N_cut} n^(-x) <= int_{N_cut}^inf t^(-x) dt = N_cut^(1 - x) / (x - 1).",
+      "V_hurwitz_convergent_series_tail": "For 0 < theta < 1 and z in C not a positive integer, V(z, theta) = (1/2)*theta^(-z) + zeta(z) + sum_{r >= 1} ((z)_{2r}/(2r)!) * zeta(z + 2r) * theta^(2r). For every r > R_max with 2*R_max + Re(z) > 2, since u -> |(z + u - 1)/u|^2 = 1 + 2*(x-1)/u + ((x-1)^2 + y^2)/u^2 has no interior maximum on [u_0, inf), the uniform ratio rho := max(1, |z + 2*R_max + 1|/(2*R_max + 2)) * max(1, |z + 2*R_max|/(2*R_max + 1)) * theta^2 < 1 strictly bounds |(z + 2r - 1)(z + 2r - 2)/(2r(2r - 1))| * theta^2 for ALL r > R_max. With |zeta(z + 2r)| <= zeta(Re(z) + 2*R_max + 2), the tail is strictly bounded by |(z)_{2(R_max+1)}/(2(R_max+1))!| * zeta(Re(z) + 2*R_max + 2) * theta^(2(R_max+1)) / (1 - rho).",
+      "log_H_A_accelerated_tail": "For F_A(z) = G_A(z) * H_A(z) on Re(z) = x > 3/10 (p > P >= 73 for ell=1, P >= 353 for ell=2): define M_2(z) := +ell * sum_{s in S_8} log(Z_P(2z + s)) (holomorphic on Re(z) > 3/10 since Re(2z + 2/5) > 1), with local prime factor M_{2,p}(z) := -ell * sum_{s in S_8} log(1 - p^(-(2z + s))) = +ell*B(p)*p^(-2z) + O(p^(-(4x + 4/5))). Then log H_A(z) = -M_2(z) + sum_{p > P, p <= P_cut} [log H_{A,p}(z) + M_{2,p}(z)] + Tail_{>P_cut}, cancelling BOTH X^1 (= 0) and the -ell*B(p)*X^2 leading k=2 term identically. Setting r0 := P_cut^(-x), a0 := P_cut^(-2/5), c0 := P_cut^(-1/5) (so B(p) <= 4*(1 + c0)*p^(-2/5) for all p > P_cut), every prime p > P_cut satisfies |log H_{A,p}(z) + M_{2,p}(z)| <= (8*(1 + c0)^2*ell^2 + 4*ell)*p^(-(2x + 4/5)) + (6*ell*(1 + c0)*p^(-(3x + 2/5))/(1 - r0)) + (4*ell*p^(-(4x + 4/5))/(1 - a0*r0^2)), integrating over p > P_cut with exponents >= min(2x + 4/5, 3x + 2/5) >= 1.42 for ALL x >= 0.34.",
+      "K_unit_and_K_cent_mellin_s_tail": "Since |f(t)| <= C(t_0)*t^2 for 0 < t <= t_0 and |f(t)| <= C(t_0)*t^(-3) for t >= 1/t_0 (palindromicity f(1/t) = t*f(t) and certified global M_0), K_{K,J}^{unit}(z) = K_{K,J}(z - 1/2) has explicit exponential s-tails O(exp(-(11/2 - x)*S)) + O(exp(-(9/2 + x)*S)) on -9/2 < x < 11/2.",
+      "plancherel_G_Lambda_small_X_tail": "For 0 < X <= 1/20, |f(X/n) - (-81/64)*(X/n)^2| <= C_4_f * (X/n)^4 yields an exact certified enclosure of G_Lambda(X) / X^2 around -(81/64) * D(3) != 0, certifying integrand scaling X^(5 - 2*sigma) and exact divergence at sigma >= 3."
+    }
+  },
+  "unseen_validation_schedule": {
+    "section_2_primitive_turn_divisibility_and_controls": {
+      "unseen_k_multiples": [
+        5,
+        7,
+        11,
+        14,
+        15
+      ],
+      "unseen_q_divisors": [
+        7,
+        9,
+        11,
+        17,
+        19,
+        25,
+        49,
+        121,
+        289
+      ],
+      "unseen_n_values": [
+        7,
+        11,
+        17,
+        19,
+        35,
+        77,
+        119,
+        289
+      ],
+      "unseen_bases_b": [
+        "7",
+        "11/2",
+        "17/4"
+      ],
+      "unseen_grades_K": [
+        "5/8",
+        "-3/8",
+        "sqrt(3)/2"
+      ],
+      "unseen_generic_b_divergence_Q": [
+        150,
+        600,
+        1800
+      ],
+      "unseen_W_ktau_dirichlet_z": [
+        {
+          "z_re": "163/100",
+          "z_im": "271/100"
+        },
+        {
+          "z_re": "23/10",
+          "z_im": "41/10"
+        }
+      ],
+      "W_ktau_N_cut": 1200,
+      "unseen_shifted_sampling_b": [
+        "7",
+        "11/2"
+      ],
+      "unseen_sec2c_reciprocal_c": [
+        "7/3",
+        "11/5"
+      ],
+      "unseen_sec2d_prefactor_K": [
+        "5/8",
+        "-3/8",
+        "7/4"
+      ],
+      "unseen_sec2d_omega_test": [
+        "11/7",
+        "19/5"
+      ]
+    },
+    "section_3_hurwitz_functional_equation_and_operations": {
+      "unseen_marks_theta": [
+        "1/7",
+        "3/7",
+        "1/11",
+        "4/11"
+      ],
+      "unseen_complex_z": [
+        {
+          "z_re": "71/100",
+          "z_im": "583/100"
+        },
+        {
+          "z_re": "29/100",
+          "z_im": "941/100"
+        },
+        {
+          "z_re": "163/100",
+          "z_im": "271/100"
+        }
+      ],
+      "unseen_grades_K": [
+        "5/8",
+        "-3/8",
+        "sqrt(3)/2"
+      ],
+      "unseen_bases_b": [
+        "7",
+        "11/2",
+        "17/4"
+      ],
+      "C_dirichlet_N_cut": 1200,
+      "V_hurwitz_series_R_max": 35
+    },
+    "section_4_single_zero_two_calculations": {
+      "unseen_critical_zero_indices": [
+        4,
+        5,
+        6
+      ],
+      "unseen_offline_zeros": [
+        {
+          "id": "OFF-U1",
+          "z_re": "64/100",
+          "z_im": "617/100",
+          "m_rho": 1
+        },
+        {
+          "id": "OFF-U2",
+          "z_re": "32/100",
+          "z_im": "829/100",
+          "m_rho": 2
+        },
+        {
+          "id": "OFF-U3",
+          "z_re": "68/100",
+          "z_im": "713/100",
+          "m_rho": 3
+        }
+      ],
+      "unseen_n_values": [
+        7,
+        11,
+        17,
+        19,
+        35
+      ],
+      "unseen_discrete_avg_q": [
+        7,
+        11,
+        17
+      ],
+      "unseen_grades_K": [
+        "5/8",
+        "-3/8",
+        "sqrt(3)/2"
+      ],
+      "unseen_centered_h": [
+        "1/3",
+        "-3/5",
+        "sqrt(5)/3"
+      ],
+      "unseen_bases_b": [
+        "7",
+        "11/2"
+      ],
+      "unseen_fourier_coeff_z": {
+        "z_re": "163/100",
+        "z_im": "271/100"
+      }
+    },
+    "section_5a_prime_labels_visible": {
+      "unseen_Q_cutoffs": [
+        31,
+        53
+      ],
+      "unseen_d_eigen_values": [
+        7,
+        11,
+        17
+      ],
+      "unseen_theta_eval": [
+        "1/7",
+        "4/11"
+      ],
+      "unseen_z_eval": {
+        "z_re": "163/100",
+        "z_im": "271/100"
+      },
+      "unseen_grades_K": [
+        "5/8",
+        "-3/8"
+      ],
+      "unseen_offline_quadratic_rho": {
+        "z_re": "64/100",
+        "z_im": "617/100"
+      },
+      "unseen_doubled_turn_n": [
+        7,
+        11,
+        17,
+        19
+      ]
+    },
+    "section_5b_complementary_grade_approach": {
+      "unseen_j_values": [
+        17,
+        43,
+        97,
+        211,
+        1511
+      ],
+      "unseen_critical_zero_index": 4,
+      "unseen_nonzero_strip_points": [
+        {
+          "id": "NZ-U1",
+          "z_re": "71/100",
+          "z_im": "583/100"
+        },
+        {
+          "id": "NZ-U2",
+          "z_re": "29/100",
+          "z_im": "941/100"
+        }
+      ],
+      "unseen_grade_K": "5/8",
+      "unseen_centred_base_b": "7"
+    },
+    "section_5c_chain_depth_and_moebius_limit": {
+      "unseen_gram_cases": [
+        {
+          "p": 17,
+          "N": 3,
+          "M": 4913
+        },
+        {
+          "p": 17,
+          "N": 3,
+          "M": 7500
+        }
+      ],
+      "unseen_unital_contraction_rejection": {
+        "zero_index": 4,
+        "q_values": [
+          7,
+          11,
+          17
+        ]
+      },
+      "unseen_chain_Yj_cases": [
+        {
+          "p": 17,
+          "a_values": [
+            "5/2",
+            "-5/2"
+          ],
+          "j_values": [
+            3,
+            5,
+            7
+          ],
+          "base": "tau"
+        },
+        {
+          "p": 17,
+          "a_values": [
+            "5/2",
+            "-5/2"
+          ],
+          "j_values": [
+            3,
+            5,
+            7
+          ],
+          "base": "7"
+        },
+        {
+          "p": 13,
+          "a_values": [
+            "5/2",
+            "-5/2"
+          ],
+          "j_values": [
+            3,
+            5,
+            7
+          ],
+          "base": "tau"
+        }
+      ],
+      "unseen_chain_offline_rho": {
+        "z_re": "64/100",
+        "z_im": "617/100"
+      },
+      "unseen_moebius_B_values": [
+        7,
+        11,
+        13
+      ],
+      "unseen_moebius_n0": 17,
+      "unseen_moebius_zero_index": 4
+    },
+    "section_6_stronger_control_FA_and_remaining_claims": {
+      "unseen_FA_cases": [
+        {
+          "id": "FA-U1",
+          "ell": 1,
+          "P": 79,
+          "t": "37/100",
+          "u_cu": "41/100",
+          "n_max_cu": 350,
+          "x_conv_probes": [
+            "34/100",
+            "42/100"
+          ],
+          "P_log_H_cut": 15000,
+          "contour_r": "1/30",
+          "chain_j_values": [
+            3,
+            5,
+            7
+          ]
+        },
+        {
+          "id": "FA-U2",
+          "ell": 2,
+          "P": 359,
+          "t": "89/100",
+          "u_cu": "41/100",
+          "n_max_cu": 450,
+          "x_conv_probes": [
+            "34/100",
+            "42/100"
+          ],
+          "P_log_H_cut": 15000,
+          "contour_r": "1/30",
+          "chain_j_values": [
+            3,
+            5,
+            7
+          ]
+        },
+        {
+          "id": "FA-U3",
+          "ell": 1,
+          "P": 101,
+          "t": "89/100",
+          "u_cu": "41/100",
+          "n_max_cu": 250,
+          "x_conv_probes": [
+            "42/100"
+          ],
+          "P_log_H_cut": 10000,
+          "contour_r": "1/30",
+          "chain_j_values": [
+            3,
+            5
+          ]
+        },
+        {
+          "id": "FA-U4",
+          "ell": 2,
+          "P": 401,
+          "t": "37/100",
+          "u_cu": "41/100",
+          "n_max_cu": 250,
+          "x_conv_probes": [
+            "42/100"
+          ],
+          "P_log_H_cut": 10000,
+          "contour_r": "1/30",
+          "chain_j_values": [
+            3,
+            5
+          ]
+        }
+      ],
+      "unseen_centred_kernel_zero_indices": [
+        4,
+        5
+      ],
+      "unseen_centred_kernel_grades_K": [
+        "-3/8",
+        "0",
+        "5/8",
+        "1"
+      ],
+      "centred_kernel_s_max": 10
+    },
+    "section_7_tc067_errata_witnesses": {
+      "errata_7a_plancherel_divergent_sigma": [
+        "13/4",
+        "15/4"
+      ],
+      "errata_7a_plancherel_convergent_sigma": [
+        "16/25",
+        "5/4"
+      ],
+      "errata_7a_small_X_probes": [
+        "1/100",
+        "1/1000"
+      ],
+      "errata_7b_counterexample_rho": {
+        "z_re": "64/100",
+        "z_im": "617/100"
+      },
+      "errata_7c_exceptional_prime_p0": 29,
+      "errata_7c_exceptional_N": 17,
+      "errata_7c_flanking_zero_index": 4,
+      "errata_7c_flanking_u": "17/100",
+      "errata_7c_flanking_contour_r": "1/30"
+    }
+  },
+  "gate_honesty_policy": {
+    "primary_obligation_status_expected": "OPEN",
+    "parent_subgate_status_expected": "OPEN",
+    "secondary_obligation_status_expected": "OPEN",
+    "lem_tc067_status_expected": "OPEN",
+    "tc_programme_proved_expected": false,
+    "rh_proved_expected": false,
+    "global_energy_improvement_claimed_expected": false
+  },
+  "seen_diagnostics_schedule": {
+    "section_6_sharp_threshold_controls": {
+      "sharp_threshold_primes_ell1": [
+        73,
+        79
+      ],
+      "sharp_threshold_primes_ell2": [
+        353,
+        359
+      ],
+      "note": "SEEN sharp positivity boundary check (p=73 fails vs p=79 passes for ell=1; p=353 fails vs p=359 passes for ell=2); strictly separated from unseen_validation_schedule."
+    }
+  },
+  "protocol_sha256": "09b6c5e20c4cb74d1720b5a6034e6ce2e5a9a77d106828be9051308a6dbaddef"
+}

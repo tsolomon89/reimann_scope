@@ -847,6 +847,7 @@ def test_tc054_review_and_state_synchronization() -> None:
         "TASK-TC-066",
         "TASK-TC-066R",
         "TASK-TC-067",
+        "TASK-TC-068",
     )
     tc055_entries = [t for t in queue["tasks"] if t["task_id"] == "TASK-TC-055"]
     assert len(tc055_entries) == 1
