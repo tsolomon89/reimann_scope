@@ -512,7 +512,7 @@ def test_tc065_live_lean_audit_review_consistency_and_adversarial_review_checks(
     q_ids = {t["task_id"] for t in q_obj["tasks"]}
     assert TASK_TC_065_ID in q_ids
     assert TASK_TC_065R_ID in q_ids
-    assert q_obj["active_task_id"] in {TASK_TC_065_ID, TASK_TC_065R_ID, "TASK-TC-066", "TASK-TC-066R", "TASK-TC-067"}
+    assert q_obj["active_task_id"] in {TASK_TC_065_ID, TASK_TC_065R_ID, "TASK-TC-066", "TASK-TC-066R", "TASK-TC-067", "TASK-TC-068"}
     s_obj = json.loads((REPO_ROOT / ".agents" / "research" / "state.json").read_text(encoding="utf-8"))
     assert s_obj.get("rh_proved", False) is False
     assert "data/tc_scalar_feature_compensation.json" in s_obj["linked_runs"]["campaign_artifacts"]

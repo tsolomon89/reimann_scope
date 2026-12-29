@@ -77,6 +77,7 @@ FORMAL_SOURCE_FILES = [
     "formal/RiemannScope/TrivialZeroArithmeticCompatibility.lean",
     "formal/RiemannScope/LimitSurvivalMonodromyBand.lean",
     "formal/RiemannScope/SameZeroGradeReversal.lean",
+    "formal/RiemannScope/TauDualitySingleConstituent.lean",
 ]
 
 
