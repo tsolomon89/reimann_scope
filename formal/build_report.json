@@ -4,14 +4,14 @@
   "status": "passed",
   "command": "lake build",
   "exit_code": 0,
-  "producing_git_commit": "edfc44adbb7617d043bdb67d690683aaf2cb30d5",
-  "timestamp": "2026-12-28T22:01:29.683026+00:00",
+  "producing_git_commit": "49e5b32c0e7fce7a0f0f1c6d1348e9c193e105da",
+  "timestamp": "2026-12-29T11:07:49.321251+00:00",
   "lake_version": "Lake version 5.0.0-df668f0 (Lean version 4.8.0)",
   "lean_version": "Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)",
-  "project_theorem_declarations_compiled": 865,
-  "total_theorems": 865,
+  "project_theorem_declarations_compiled": 871,
+  "total_theorems": 871,
   "formal_source_hashes": {
-    "formal/RiemannScope.lean": "a083fa578d6aa386e24a56e51bbea769409a468594d1e26624ffdd9c9f05bf76",
+    "formal/RiemannScope.lean": "c3f2c196dc9d335b21a06d0b2811ff461cfcc0f192c6b57c53ef0f4d0ded35a7",
     "formal/RiemannScope/Basic.lean": "2f1d9629951152f5a47af073e5e9f703ad76972ebfb376bf28d647bd6674cd2f",
     "formal/RiemannScope/Grade.lean": "3a1991eec4b098557663af2122410a07275fe49a38ba088f58c7b903c2f3375b",
     "formal/RiemannScope/RadialDefect.lean": "d3ea82e0fc2baf1dec0fca0b15809537a140fe160c0c995ccaf6f7864a6c9921",
@@ -59,16 +59,17 @@
     "formal/RiemannScope/ScalarFeatureCompensation.lean": "d13ce3c339868e47303f2deb29a0fba58453f9949d3edf3d68f22a03356fe4b0",
     "formal/RiemannScope/TrivialZeroArithmeticCompatibility.lean": "95f2a0ccdcddad60a6a5ef8f2607434e01662aaf52ea81fcf7d76a7625c147b8",
     "formal/RiemannScope/LimitSurvivalMonodromyBand.lean": "b60c4d2ae586d5d164a3840d14aaf98361da6a41eb61400fd4aa27310a2f413f",
-    "formal/RiemannScope/SameZeroGradeReversal.lean": "a8d2f958057951ae2c4053bed25d5b112f379d02157852ac898f2a59c9775ffd"
+    "formal/RiemannScope/SameZeroGradeReversal.lean": "a8d2f958057951ae2c4053bed25d5b112f379d02157852ac898f2a59c9775ffd",
+    "formal/RiemannScope/TauDualitySingleConstituent.lean": "1b15212238d244f62cb4ee19e3397f69b9a57abad2b888051f7e5552e0722060"
   },
   "lean_toolchain_hash": "61561b06f5587e027815fac8f59bf6ca160dfbf3f7372fc6297664acfd85b8c0",
   "lakefile_hash": "c942fa180e7d45c5c9c4fc772515bf0b874f8dd8549decd56d65a19bcc89b828",
   "lake_manifest_hash": "07b25d989d5e3525186b2a69e6fb55a027b5c62b2869d794efc3682595ccf8ca",
   "builder_source_hashes": {
-    "scripts/build_formal.py": "343cb8fe80c7eb69bb36df54193bdb0595564566352fe5c4c96ac125e1857d0e",
-    "certification.py": "04ccf668f73325b9634066fe09c54a8ed4b1c822fa780111d0e7448f39213959"
+    "scripts/build_formal.py": "d51bfe22e534c763d12867a00b799399272ee9c6fa337b8c39f3409dcf2cd68d",
+    "certification.py": "50e6be534ef630d7494419b79dc3f574bee457775f1e3331f4eead3f1025f171"
   },
-  "build_stdout": "\u2139 [2310/2364] Replayed RiemannScope.ExtremalCorrelation\ninfo: .\\.\\.\\.\\RiemannScope\\ExtremalCorrelation.lean:717:0: 'RiemannScope.full_finite_extremal_grade_correlation_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: .\\.\\.\\.\\RiemannScope\\ExtremalCorrelation.lean:718:0: 'RiemannScope.full_finite_correlation_transcendence_contradiction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: .\\.\\.\\.\\RiemannScope\\ExtremalCorrelation.lean:719:0: 'RiemannScope.full_finite_extremal_grade_correlation_theorem_support' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: .\\.\\.\\.\\RiemannScope\\ExtremalCorrelation.lean:720:0: 'RiemannScope.tc_extremal_correlation_nonvanishing_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: .\\.\\.\\.\\RiemannScope\\ExtremalCorrelation.lean:721:0: 'RiemannScope.three_coefficient_legal_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: .\\.\\.\\.\\RiemannScope\\ExtremalCorrelation.lean:722:0: 'RiemannScope.nonzero_legal_has_nonzero_selected_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: .\\.\\.\\.\\RiemannScope\\ExtremalCorrelation.lean:723:0: 'RiemannScope.scalar_pairwise_sum_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: .\\.\\.\\.\\RiemannScope\\ExtremalCorrelation.lean:724:0: 'RiemannScope.legal_unit_scalar_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: .\\.\\.\\.\\RiemannScope\\ExtremalCorrelation.lean:725:0: 'RiemannScope.scalar_bridge_L_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]\n\u2139 [2319/2364] Replayed RiemannScope.UnitRescaling\ninfo: .\\.\\.\\.\\RiemannScope\\UnitRescaling.lean:139:2: Try this: ring_nf\n\u2139 [2336/2364] Replayed RiemannScope.LiouvilleSquareDilation\ninfo: .\\.\\.\\.\\RiemannScope\\LiouvilleSquareDilation.lean:5386:94: Try this: ring_nf\ninfo: .\\.\\.\\.\\RiemannScope\\LiouvilleSquareDilation.lean:5412:54: Try this: ring_nf\ninfo: .\\.\\.\\.\\RiemannScope\\LiouvilleSquareDilation.lean:5470:108: Try this: ring_nf\n\u2139 [2358/2364] Replayed RiemannScope.JointPrimeDilationSignedRemainder\ninfo: .\\.\\.\\.\\RiemannScope\\JointPrimeDilationSignedRemainder.lean:1311:4: Try this: ring_nf\nBuild completed successfully.",
+  "build_stdout": "\u2139 [2310/2365] Replayed RiemannScope.ExtremalCorrelation\ninfo: .\\.\\.\\.\\RiemannScope\\ExtremalCorrelation.lean:717:0: 'RiemannScope.full_finite_extremal_grade_correlation_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: .\\.\\.\\.\\RiemannScope\\ExtremalCorrelation.lean:718:0: 'RiemannScope.full_finite_correlation_transcendence_contradiction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: .\\.\\.\\.\\RiemannScope\\ExtremalCorrelation.lean:719:0: 'RiemannScope.full_finite_extremal_grade_correlation_theorem_support' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: .\\.\\.\\.\\RiemannScope\\ExtremalCorrelation.lean:720:0: 'RiemannScope.tc_extremal_correlation_nonvanishing_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: .\\.\\.\\.\\RiemannScope\\ExtremalCorrelation.lean:721:0: 'RiemannScope.three_coefficient_legal_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: .\\.\\.\\.\\RiemannScope\\ExtremalCorrelation.lean:722:0: 'RiemannScope.nonzero_legal_has_nonzero_selected_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: .\\.\\.\\.\\RiemannScope\\ExtremalCorrelation.lean:723:0: 'RiemannScope.scalar_pairwise_sum_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: .\\.\\.\\.\\RiemannScope\\ExtremalCorrelation.lean:724:0: 'RiemannScope.legal_unit_scalar_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: .\\.\\.\\.\\RiemannScope\\ExtremalCorrelation.lean:725:0: 'RiemannScope.scalar_bridge_L_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]\n\u2139 [2319/2365] Replayed RiemannScope.UnitRescaling\ninfo: .\\.\\.\\.\\RiemannScope\\UnitRescaling.lean:139:2: Try this: ring_nf\n\u2139 [2336/2365] Replayed RiemannScope.LiouvilleSquareDilation\ninfo: .\\.\\.\\.\\RiemannScope\\LiouvilleSquareDilation.lean:5386:94: Try this: ring_nf\ninfo: .\\.\\.\\.\\RiemannScope\\LiouvilleSquareDilation.lean:5412:54: Try this: ring_nf\ninfo: .\\.\\.\\.\\RiemannScope\\LiouvilleSquareDilation.lean:5470:108: Try this: ring_nf\n\u2139 [2358/2365] Replayed RiemannScope.JointPrimeDilationSignedRemainder\ninfo: .\\.\\.\\.\\RiemannScope\\JointPrimeDilationSignedRemainder.lean:1311:4: Try this: ring_nf\nBuild completed successfully.",
   "build_stderr": "",
-  "report_hash": "4c6145cfdf26a0e11a2b7205d9f5f63e5c3df28a62b77166570bb39b15e875e2"
+  "report_hash": "39538f169ebeaa93489d649f127ff0fa3e1040df066f8224ac7deaab43b78472"
 }
