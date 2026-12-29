@@ -1,0 +1,1141 @@
+{
+  "protocol_id": "TC067-SAME-ZERO-GRADE-REVERSAL-PROTOCOL-V1",
+  "schema_version": "1.0.0",
+  "task_id": "TASK-TC-067",
+  "epic_id": "EPIC-TC-042",
+  "parent_subgate": "SUBGATE-TC-043A",
+  "secondary_open_obligation": "OBL-CT-001A",
+  "preregistration_stage": "FROZEN_BEFORE_ANY_TC067_UNSEEN_VALIDATION_EVALUATION",
+  "circle_constant_convention": "tau_exclusively",
+  "grade_variable_convention": "K, J in A_R = Qbar cap R reserved strictly for real-algebraic geometric grades; u_K = tau^K grade scale (or b^K for general base b > 1); z = x + i*y complex coordinate; X, Y > 0 analytic scales; real divisor phase u in R in Section 4B/4C strictly independent of K, gamma, and t; height parameter t > 0 in Section 3B/4C strictly distinct from u and gamma; distinct identifier H0_STAR_COEFFS_512 / eval_H0_star_arb never colliding with Mellin H_0.",
+  "identifier_disambiguation": {
+    "u_K_grade_scale": "Geometric grade dilation u_K := tau^K (or b^K for general base b > 1) with unitary centered grade action (T_K G)(X) := sqrt(u_K) * G(u_K * X) on L^2((0, inf), dX), adjoint T_K^* = T_{-K}, and Mellin symbol M[T_K G](z) = u_K^(z - 1/2) * M[G](z).",
+    "u_divisor_phase": "Real divisor-phase variable u in R in S_n(u) = sum_{d|n} Lambda(d) d^(-i*u), V_n(u) = (log n)^2 - |S_n(u)|^2, c_u(n), C_u(z), E_u(z); strictly independent of geometric grade K, zero ordinate gamma, and altered height t.",
+    "t_altered_height": "Real height parameter t > 0 of the four off-line simple zeros 2/5 +- i*t and 3/5 +- i*t of the altered Euler quotient F_N(z) in Section 3B and Section 4C.",
+    "H_0_star": "Transformed autocorrelation kernel H_0^*(v) := v^(-5/4) * h_0(v^(-1/2)) = (1/512) * sum_{j=0}^6 c_j * (1 + v)^(-5/2 - j), implemented under distinct identifier H0_STAR_COEFFS_512 / eval_H0_star_arb; strictly distinct from Mellin H_0(z).",
+    "J_mellin": "Mellin transform J(z) := int_0^inf f(t) t^(-z) dt = (1 / (256 * sqrt(tau/2))) * z^3 * (1 - z)^3 * Gamma(1 + z/2) * Gamma(1 + (1 - z)/2), holomorphic on -2 < Re(z) < 3, obeying J(1 - z) = J(z), J(conj(z)) = conj(J(z)), and J(z) != 0 on 0 < Re(z) < 1.",
+    "K_KJ_product_mellin": "Product Mellin matrix K_{K,J}(z) := sqrt(u_K * u_J) * int_0^inf f(u_K * t) * f(u_J * t) * t^(-z) dt, holomorphic on -5 < Re(z) < 5, complex-symmetric K_{K,J}(z) = K_{J,K}(z), with exact diagonal scaling K_{K,K}(z) = u_K^z * K_{0,0}(z) (exponent z, NOT z - 1/2).",
+    "R_other_altered_denominator": "Product of the three non-vanishing shifted factors of F_N(z) at a target zero z_0 in {2/5 +- i*t, 3/5 +- i*t}, written R_other(z_0) so no banned half-turn token appears."
+  },
+  "baseline_provenance": {
+    "worktree_base_commit": "326d10b519e9df80a468825f7609e616d887fe22",
+    "accepted_tc066r_merged_main_commit": "326d10b519e9df80a468825f7609e616d887fe22",
+    "accepted_tc066r_branch_tip": "af1c3da27341e858dc534673311317e56c76db88",
+    "immutable_legacy_baseline": "82643cafd605492233c6c1e992b78c2c30d45f13",
+    "preserved_upstream_protocols": {
+      "TC-061": {
+        "protocol_id": "TC061-MIXED-ARITHMETIC-COVARIANCE-PROTOCOL-V1",
+        "registration_commit": "bc2f9f709f868ef02981600873dfa0c05da0ba0c",
+        "protocol_sha256": "c892c4c5a1ff2a60a11fa499b2d2bc017e01f0426e4aa8feef5880aaff8a70eb"
+      },
+      "TC-062": {
+        "protocol_id": "TC062-JOINT-PRIME-DILATION-SIGNED-REMAINDER-PROTOCOL-V1",
+        "registration_commit": "4961b03130bf1f353570a0e9c62ede4e1a2bf27d",
+        "protocol_sha256": "d56fbd30df9d8adf01ff41d0f207d06092a941fa79f593ef6c61382b72fc32df"
+      },
+      "TC-063": {
+        "protocol_id": "TC063-DYADIC-CHAIN-CORRELATION-REGULARITY-PROTOCOL-V1",
+        "registration_commit": "767ff30dcd605e82f7d855fb0b86ee59919eceb8",
+        "protocol_sha256": "a5ced83b7aede12e5bcfc4c146a0edb57f7a668ad773098bff44c71e2471edff"
+      },
+      "TC-064": {
+        "protocol_id": "TC064-SQUAREFREE-CORE-CORRELATION-PROTOCOL-V1",
+        "registration_commit": "6bc3f8b604cf989f5feb631c7418cf875a6de601",
+        "protocol_sha256": "44fab01b3fa1f0982c0b56740bd459a3a6838cce862ed396321e909adb7fe967"
+      },
+      "TC-065": {
+        "protocol_id": "TC065-SCALAR-FEATURE-COMPENSATION-PROTOCOL-V1",
+        "registration_commit": "bcddccf451e33486db42d013d1a645c319cb3bd8",
+        "protocol_sha256": "2d1e9e5758f7f5a0192ee68d6251a801065dae78c2a2344632780e3a5ead10e7"
+      },
+      "TC-066": {
+        "protocol_id": "TC066-TRIVIAL-ZERO-ARITHMETIC-COMPATIBILITY-TRANSFER-PROTOCOL-V1",
+        "registration_commit": "75282808fbcebd8e71d999f117c6ddb18fbb423d",
+        "protocol_sha256": "ce5d3c34519fb68c42737a06d46a058ea2c732b41fa0a91c4449d42cb8d74ef8"
+      },
+      "TC-066R": {
+        "protocol_id": "TC066R-LIMIT-SURVIVAL-MONODROMY-BAND-PROTOCOL-V1",
+        "registration_commit": "4a36012171f4f51dcf97e423b0e328b45b0bbb0e",
+        "protocol_sha256": "1124f7a66a7f61015ac438673e70bf26379db71048d742b9aaa86565c4f273cc"
+      }
+    },
+    "upstream_file_hashes_sha256_lf": {
+      "data/tc_mixed_arithmetic_covariance.json": "1dd8e539645f933c1fc6055f32a5dba4d4bef51a1a67d8ee35a9cdf81bfd49bc",
+      "data/tc_joint_prime_dilation_signed_remainder.json": "88e1e3afb1d8ef91fbc2fab6aa5e9e0e0d05f357c214c210fdbe669c163a2a14",
+      "data/tc_dyadic_chain_correlation_regularity.json": "637aad7dfcf723d6d9b0b7ac2659467422218a1fca9a892aa5a2fe73f17f83eb",
+      "data/tc_squarefree_core_correlation.json": "df2deab900a4d7be310ec357241ed8dca5673019591832ef0cfbe768680c731e",
+      "data/tc_scalar_feature_compensation_protocol.json": "89946c9463204f9c579e07a4a9022e87260507c6f31bdbc6b04ad6ede053735e",
+      "data/tc_scalar_feature_compensation.json": "db4332fd0a986bcb23b0e8a363936542a317bff252dd411b5f09f9c5d256adef",
+      "data/tc_canonical_theta_correlation_bound.json": "fd41176e28f12b264a906cfcbf0a1655537d6f5990bcb963807c4136e8febd53",
+      "data/tc_faithful_tau_arithmetic_spectral_realization.json": "28c4f257b5c356745fbde25a810fd50b063e3ffaea7d4717a8cd7e4d40acfb16",
+      "data/tc_trivial_zero_arithmetic_compatibility_transfer_protocol.json": "caa13004247d3fe5654f0911ac0ca181797bbca29a037ac52a45239dfc5f21d4",
+      "data/tc_trivial_zero_arithmetic_compatibility_transfer.json": "cb5593dc72bbd4491174dbbda54e28ea4c5297799bb96cc7d10bc93cab10070d",
+      "data/tc_limit_survival_monodromy_band_protocol.json": "1ca7593a6376e95c5ca92465a28f9f6748e017f55546338f5d504b578d5aa385",
+      "data/tc_limit_survival_monodromy_band.json": "26979b791826568b8825e42b0765de34645686d6a31f9ca308b34c40c9d84c46",
+      ".agents/corpus_map/legacy_claim_manifest.json": "9f60c9d86cbd3c9be356c665dec4259ec495c713dd3f409cbd3e73de106de77d",
+      "tc/scalar_feature_compensation.py": "001b4edbc4583637e6b7950d45c6191da939d5b20f808733bab43c593771be9b",
+      "formal/RiemannScope/ScalarFeatureCompensation.lean": "d13ce3c339868e47303f2deb29a0fba58453f9949d3edf3d68f22a03356fe4b0",
+      "tc/trivial_zero_arithmetic_compatibility_transfer.py": "23a7ab344919ffe20f81608f5146d376da7748bc6ecb5908335d1865b01b5b80",
+      "formal/RiemannScope/TrivialZeroArithmeticCompatibility.lean": "95f2a0ccdcddad60a6a5ef8f2607434e01662aaf52ea81fcf7d76a7625c147b8",
+      "tc/limit_survival_monodromy_band.py": "32c5c78032cd3a499c2c84308a2e8f97d1c98a4e1806ade1d5039e61eb55ed26",
+      "formal/RiemannScope/LimitSurvivalMonodromyBand.lean": "b60c4d2ae586d5d164a3840d14aaf98361da6a41eb61400fd4aa27310a2f413f"
+    }
+  },
+  "prior_exposure_separation": {
+    "strict_disjointness_rule": "Every numerical parameter explicitly appearing in the 4-page research PDF (TC-066R-reversal.pdf, 27 Dec 2026), TC-066 / TC-066R, or Phase 1 swarm benchmarks (#123, #125, #126, #127, #128) is strictly classified as SEEN_DIAGNOSTICS and excluded from every FRESH_UNSEEN validation schedule.",
+    "seen_sec2_offline_pair": {
+      "delta": "-1/10",
+      "gamma": "1/10",
+      "rho_pair": [
+        "2/5 + 1/10*i",
+        "3/5 + 1/10*i"
+      ],
+      "base": "tau",
+      "grades_K": [
+        "1",
+        "sqrt(2)"
+      ],
+      "note_d_rho_1_re": "0.0003803",
+      "note_d_rho_1_im_abs": "0.067555"
+    },
+    "seen_sec2_critical_zero_triples": [
+      {
+        "zero_index": 1,
+        "base": "tau",
+        "grade_K": "1"
+      },
+      {
+        "zero_index": 1,
+        "base": "tau",
+        "grade_K": "sqrt(2)"
+      },
+      {
+        "zero_index": 2,
+        "base": "tau",
+        "grade_K": "1"
+      },
+      {
+        "zero_index": 2,
+        "base": "tau",
+        "grade_K": "sqrt(2)"
+      },
+      {
+        "zero_index": 3,
+        "base": "tau",
+        "grade_K": "1"
+      },
+      {
+        "zero_index": 3,
+        "base": "tau",
+        "grade_K": "sqrt(2)"
+      },
+      {
+        "zero_index": 4,
+        "base": "tau",
+        "grade_K": "1"
+      },
+      {
+        "zero_index": 4,
+        "base": "tau",
+        "grade_K": "sqrt(2)"
+      }
+    ],
+    "seen_sec3a_base": 13,
+    "seen_sec3a_n_targets": [
+      13,
+      169
+    ],
+    "seen_sec3b_threshold_primes": [
+      17,
+      19
+    ],
+    "seen_sec3b_altered_cases": [
+      {
+        "N": 20,
+        "t": "1/10",
+        "n_max": 300
+      },
+      {
+        "N": 19,
+        "t": "1/2",
+        "p_witness": 29
+      },
+      {
+        "N": 20,
+        "t": "1",
+        "p_witness": 23
+      }
+    ],
+    "seen_sec4a_presummation_base_prime": 13,
+    "seen_sec4a_presummation_n": [
+      13,
+      169
+    ],
+    "seen_sec4b_cu_n_range": [
+      2,
+      250
+    ],
+    "seen_sec4b_cu_u_values": [
+      "0",
+      "19/100",
+      "-5/4"
+    ],
+    "seen_sec4b_Cu_eval_points": [
+      {
+        "z_re": "5/2",
+        "z_im": "1",
+        "u": "19/100"
+      }
+    ],
+    "seen_sec4c_H_cases": [
+      {
+        "X": "3",
+        "R": 100,
+        "grades_K": [
+          "-1",
+          "0",
+          "1"
+        ],
+        "u": "19/100"
+      },
+      {
+        "X": "2",
+        "R": 250,
+        "grades_K": [
+          "0",
+          "1",
+          "sqrt(2)"
+        ],
+        "u": "19/100"
+      }
+    ],
+    "seen_sec4c_K_real_x": [
+      "2"
+    ],
+    "seen_sec4c_K_complex_zero_indices": [
+      1
+    ],
+    "seen_sec4c_altered_control_cases": [
+      {
+        "N": 19,
+        "t": "1/2",
+        "u": "19/100",
+        "p_witness": 29
+      },
+      {
+        "N": 20,
+        "t": "1",
+        "u": "19/100",
+        "p_witness": 23
+      }
+    ]
+  },
+  "error_budget_policy": {
+    "working_precision_bits_min": 256,
+    "working_precision_bits_series_and_quadrature": 384,
+    "separate_error_channels": [
+      "truncation_tail_error_abs",
+      "quadrature_panel_error_abs",
+      "cancellation_error_abs",
+      "working_precision_rounding_abs",
+      "matrix_eigenvalue_perturbation_abs"
+    ],
+    "outward_rounding_policy": "All serialized Arb intervals use outward-rounded lower_dec, upper_dec, mid_float, and rad_float_outward verified by exact Fraction 3-rep consistency.",
+    "tail_bound_formulas": {
+      "dirichlet_F_N_prime_log_deriv": "For Re(z) = x > 1 and N >= 17, 0 < a(p^k) <= 2*log(p), so sum_{n > N_cut} |a(n)| n^(-x) <= 2 * sum_{n > N_cut} (log n) n^(-x) <= 2 * int_{N_cut}^inf (log t) t^(-x) dt = 2 * N_cut^(1 - x) * (log(N_cut)/(x - 1) + 1/(x - 1)^2) for N_cut >= ceil(exp(1/x)).",
+      "C_u_dirichlet_tail": "Since 0 <= c_u(n) <= (log n)^2, sum_{n > N_cut} c_u(n) n^(-x) <= int_{N_cut}^inf (log t)^2 t^(-x) dt = N_cut^(1 - x) * ((log N_cut)^2/(x - 1) + 2*(log N_cut)/(x - 1)^2 + 2/(x - 1)^3) for x > 1 and N_cut >= ceil(exp(2/x)).",
+      "E_u_B2_B3_accelerated_tail": "Exact identity E_u(z) = B_2(z, u) + B_3(z, u) + R_{>=4}(z, u), where B_2(z, u) = -2*D'(2z) + D'(2z + i*u) + D'(2z - i*u) and B_3(z, u) = -2*D'(3z) + D'(3z + 2*i*u) + D'(3z - 2*i*u) are holomorphic on Re(z) > 1/2. For every prime p > P_cut (r_0 = P_cut^(-x) < 1, x > 1/2), |R_p| <= C_4(r_0) * (log p)^2 * p^(-4x) with C_4(r_0) = 4*(10 + 20*r_0 + 15*r_0^2 + 4*r_0^3)/(1 - r_0)^4 + 4*(2 + r_0^2)/(1 - r_0^2)^2 + 4*r_0^2*(2 + r_0^3)/(1 - r_0^3)^2, and sum_{p > P_cut} |R_p| <= C_4(r_0) * int_{P_cut}^inf (log t)^2 t^(-4x) dt.",
+      "E_u_altered_diff_tail": "For N >= 17 and p > N, a(p^k) = (log p)*(1 - 2*(p^(-2k/5) + p^(-3k/5))*cos(t*k*log p)) has explicit closed-form prime contribution E_{u,p}^{(a)}(z) obtained by combining the five geometric bases {p^(-z), p^(-z - 2/5 +- i*t), p^(-z - 3/5 +- i*t)}. Splitting E_u^{(a)}(z) = E_u(z) + sum_{p > N} (E_{u,p}^{(a)}(z) - E_{u,p}(z)), the difference terms decay as O((log p)^2 * p^(-2x - 2/5)) with explicit termwise majorant over p > P_cut convergent on ALL Re(z) > 3/10.",
+      "K_KJ_mellin_s_tail": "Since |f(t)| <= C_f_tail * min(t^2, t^(-3)) on t > 0 (verified directly from H0_STAR_COEFFS_512), the log-variable integrand sqrt(u_K u_J) f(u_K e^s) f(u_J e^s) e^((1-z)s) decays as O(exp((5 - x) s)) as s -> -inf and O(exp(-(5 + x) s)) as s -> +inf, giving explicit exponential tail bounds on (-inf, -S_max] and [S_max, +inf) for all -5 < x < 5.",
+      "G_cu_mellin_s_tail": "For 1 < Re(z) < 3, |G_{c_u}(X)| <= sum_{n>=2} (log n)^2 |f(X/n)| / n, giving explicit exponential tails in s = log X as s -> -inf (O(e^{(3-x)s})) and s -> +inf (O(e^{(1-x)s} (1 + s^2)))."
+    }
+  },
+  "unseen_validation_schedule": {
+    "section_2_same_zero_grade_reversal": {
+      "unseen_critical_zero_triples": [
+        {
+          "zero_index": 5,
+          "base": "tau",
+          "grade_K": "1"
+        },
+        {
+          "zero_index": 5,
+          "base": "tau",
+          "grade_K": "sqrt(2)"
+        },
+        {
+          "zero_index": 5,
+          "base": "tau",
+          "grade_K": "sqrt(3)"
+        },
+        {
+          "zero_index": 5,
+          "base": "3",
+          "grade_K": "1"
+        },
+        {
+          "zero_index": 5,
+          "base": "3",
+          "grade_K": "sqrt(2)"
+        },
+        {
+          "zero_index": 5,
+          "base": "3",
+          "grade_K": "sqrt(3)"
+        },
+        {
+          "zero_index": 5,
+          "base": "5",
+          "grade_K": "1"
+        },
+        {
+          "zero_index": 5,
+          "base": "5",
+          "grade_K": "sqrt(2)"
+        },
+        {
+          "zero_index": 5,
+          "base": "5",
+          "grade_K": "sqrt(3)"
+        },
+        {
+          "zero_index": 6,
+          "base": "tau",
+          "grade_K": "1"
+        },
+        {
+          "zero_index": 6,
+          "base": "tau",
+          "grade_K": "sqrt(2)"
+        },
+        {
+          "zero_index": 6,
+          "base": "tau",
+          "grade_K": "sqrt(3)"
+        },
+        {
+          "zero_index": 6,
+          "base": "3",
+          "grade_K": "1"
+        },
+        {
+          "zero_index": 6,
+          "base": "3",
+          "grade_K": "sqrt(2)"
+        },
+        {
+          "zero_index": 6,
+          "base": "3",
+          "grade_K": "sqrt(3)"
+        },
+        {
+          "zero_index": 6,
+          "base": "5",
+          "grade_K": "1"
+        },
+        {
+          "zero_index": 6,
+          "base": "5",
+          "grade_K": "sqrt(2)"
+        },
+        {
+          "zero_index": 6,
+          "base": "5",
+          "grade_K": "sqrt(3)"
+        },
+        {
+          "zero_index": 7,
+          "base": "tau",
+          "grade_K": "1"
+        },
+        {
+          "zero_index": 7,
+          "base": "tau",
+          "grade_K": "sqrt(2)"
+        },
+        {
+          "zero_index": 7,
+          "base": "tau",
+          "grade_K": "sqrt(3)"
+        },
+        {
+          "zero_index": 7,
+          "base": "3",
+          "grade_K": "1"
+        },
+        {
+          "zero_index": 7,
+          "base": "3",
+          "grade_K": "sqrt(2)"
+        },
+        {
+          "zero_index": 7,
+          "base": "3",
+          "grade_K": "sqrt(3)"
+        },
+        {
+          "zero_index": 7,
+          "base": "5",
+          "grade_K": "1"
+        },
+        {
+          "zero_index": 7,
+          "base": "5",
+          "grade_K": "sqrt(2)"
+        },
+        {
+          "zero_index": 7,
+          "base": "5",
+          "grade_K": "sqrt(3)"
+        },
+        {
+          "zero_index": 8,
+          "base": "tau",
+          "grade_K": "1"
+        },
+        {
+          "zero_index": 8,
+          "base": "tau",
+          "grade_K": "sqrt(2)"
+        },
+        {
+          "zero_index": 8,
+          "base": "tau",
+          "grade_K": "sqrt(3)"
+        },
+        {
+          "zero_index": 8,
+          "base": "3",
+          "grade_K": "1"
+        },
+        {
+          "zero_index": 8,
+          "base": "3",
+          "grade_K": "sqrt(2)"
+        },
+        {
+          "zero_index": 8,
+          "base": "3",
+          "grade_K": "sqrt(3)"
+        },
+        {
+          "zero_index": 8,
+          "base": "5",
+          "grade_K": "1"
+        },
+        {
+          "zero_index": 8,
+          "base": "5",
+          "grade_K": "sqrt(2)"
+        },
+        {
+          "zero_index": 8,
+          "base": "5",
+          "grade_K": "sqrt(3)"
+        },
+        {
+          "zero_index": 1,
+          "base": "3",
+          "grade_K": "1"
+        },
+        {
+          "zero_index": 1,
+          "base": "3",
+          "grade_K": "sqrt(2)"
+        },
+        {
+          "zero_index": 1,
+          "base": "3",
+          "grade_K": "sqrt(3)"
+        },
+        {
+          "zero_index": 1,
+          "base": "5",
+          "grade_K": "1"
+        },
+        {
+          "zero_index": 1,
+          "base": "5",
+          "grade_K": "sqrt(2)"
+        },
+        {
+          "zero_index": 1,
+          "base": "5",
+          "grade_K": "sqrt(3)"
+        },
+        {
+          "zero_index": 2,
+          "base": "3",
+          "grade_K": "1"
+        },
+        {
+          "zero_index": 2,
+          "base": "3",
+          "grade_K": "sqrt(2)"
+        },
+        {
+          "zero_index": 2,
+          "base": "3",
+          "grade_K": "sqrt(3)"
+        },
+        {
+          "zero_index": 2,
+          "base": "5",
+          "grade_K": "1"
+        },
+        {
+          "zero_index": 2,
+          "base": "5",
+          "grade_K": "sqrt(2)"
+        },
+        {
+          "zero_index": 2,
+          "base": "5",
+          "grade_K": "sqrt(3)"
+        },
+        {
+          "zero_index": 3,
+          "base": "3",
+          "grade_K": "1"
+        },
+        {
+          "zero_index": 3,
+          "base": "3",
+          "grade_K": "sqrt(2)"
+        },
+        {
+          "zero_index": 3,
+          "base": "3",
+          "grade_K": "sqrt(3)"
+        },
+        {
+          "zero_index": 3,
+          "base": "5",
+          "grade_K": "1"
+        },
+        {
+          "zero_index": 3,
+          "base": "5",
+          "grade_K": "sqrt(2)"
+        },
+        {
+          "zero_index": 3,
+          "base": "5",
+          "grade_K": "sqrt(3)"
+        },
+        {
+          "zero_index": 4,
+          "base": "3",
+          "grade_K": "1"
+        },
+        {
+          "zero_index": 4,
+          "base": "3",
+          "grade_K": "sqrt(2)"
+        },
+        {
+          "zero_index": 4,
+          "base": "3",
+          "grade_K": "sqrt(3)"
+        },
+        {
+          "zero_index": 4,
+          "base": "5",
+          "grade_K": "1"
+        },
+        {
+          "zero_index": 4,
+          "base": "5",
+          "grade_K": "sqrt(2)"
+        },
+        {
+          "zero_index": 4,
+          "base": "5",
+          "grade_K": "sqrt(3)"
+        },
+        {
+          "zero_index": 1,
+          "base": "tau",
+          "grade_K": "sqrt(3)"
+        },
+        {
+          "zero_index": 2,
+          "base": "tau",
+          "grade_K": "sqrt(3)"
+        },
+        {
+          "zero_index": 3,
+          "base": "tau",
+          "grade_K": "sqrt(3)"
+        },
+        {
+          "zero_index": 4,
+          "base": "tau",
+          "grade_K": "sqrt(3)"
+        }
+      ],
+      "unseen_offline_quartets": [
+        {
+          "id": "Q1",
+          "delta": "3/20",
+          "gamma_spec": "7/4",
+          "m_rho": 1,
+          "bases": [
+            "tau",
+            "3",
+            "5"
+          ],
+          "grades_K": [
+            "1",
+            "sqrt(2)",
+            "sqrt(3)"
+          ]
+        },
+        {
+          "id": "Q2",
+          "delta": "1/8",
+          "gamma_spec": "11/3",
+          "m_rho": 2,
+          "bases": [
+            "tau",
+            "3",
+            "5"
+          ],
+          "grades_K": [
+            "1",
+            "sqrt(2)"
+          ]
+        },
+        {
+          "id": "Q3",
+          "delta": "1/5",
+          "gamma_spec": "53/10",
+          "m_rho": 3,
+          "bases": [
+            "tau",
+            "5"
+          ],
+          "grades_K": [
+            "1",
+            "sqrt(2)"
+          ]
+        },
+        {
+          "id": "Q4_single_grade_sin_zero_trap",
+          "delta": "1/10",
+          "gamma_spec": "tau/(2*log(3))",
+          "m_rho": 1,
+          "bases": [
+            "3"
+          ],
+          "grades_K": [
+            "1",
+            "sqrt(2)"
+          ],
+          "note": "Exact sin(1 * gamma * log 3) = 0 forces Im d_{rho,3}(1) = 0 despite delta != 0, certifying why irrational K = sqrt(2) is strictly indispensable."
+        }
+      ],
+      "unseen_operator_adjoint_cases": [
+        {
+          "id": "OP-U1",
+          "target": "rho_5",
+          "m_rho": 1,
+          "base": "tau",
+          "terms": [
+            {
+              "K": "-1",
+              "b_re": "2/5",
+              "b_im": "-1/3"
+            },
+            {
+              "K": "0",
+              "b_re": "1",
+              "b_im": "1/4"
+            },
+            {
+              "K": "sqrt(2)",
+              "b_re": "-3/4",
+              "b_im": "2/7"
+            }
+          ]
+        },
+        {
+          "id": "OP-U2",
+          "target": "Q1",
+          "m_rho": 1,
+          "base": "tau",
+          "terms": [
+            {
+              "K": "-1",
+              "b_re": "1/2",
+              "b_im": "3/5"
+            },
+            {
+              "K": "1",
+              "b_re": "-2/3",
+              "b_im": "1/5"
+            },
+            {
+              "K": "sqrt(2)",
+              "b_re": "4/7",
+              "b_im": "-1/2"
+            }
+          ]
+        },
+        {
+          "id": "OP-U3",
+          "target": "Q2",
+          "m_rho": 2,
+          "base": "3",
+          "terms": [
+            {
+              "K": "-1",
+              "b_re": "-1/3",
+              "b_im": "2/5"
+            },
+            {
+              "K": "0",
+              "b_re": "3/4",
+              "b_im": "-1/7"
+            },
+            {
+              "K": "1",
+              "b_re": "1/2",
+              "b_im": "3/8"
+            }
+          ]
+        },
+        {
+          "id": "OP-U4",
+          "target": "Q3",
+          "m_rho": 3,
+          "base": "5",
+          "terms": [
+            {
+              "K": "-1",
+              "b_re": "3/5",
+              "b_im": "1/4"
+            },
+            {
+              "K": "1",
+              "b_re": "-1/2",
+              "b_im": "-2/3"
+            }
+          ]
+        }
+      ],
+      "unseen_three_grade_real_diagnostic_targets": [
+        {
+          "target": "rho_5",
+          "base": "tau",
+          "K": "1"
+        },
+        {
+          "target": "rho_6",
+          "base": "3",
+          "K": "sqrt(2)"
+        },
+        {
+          "target": "Q1",
+          "base": "tau",
+          "K": "1"
+        },
+        {
+          "target": "Q2",
+          "base": "3",
+          "K": "sqrt(2)"
+        },
+        {
+          "target": "Q3",
+          "base": "5",
+          "K": "1"
+        }
+      ],
+      "unseen_real_zero_exclusion_eta_x": [
+        "1/5",
+        "3/8",
+        "1/2",
+        "5/8",
+        "4/5"
+      ]
+    },
+    "section_3a_common_sequence_control": {
+      "unseen_two_grade_base17": {
+        "base": 17,
+        "taylor_orders_r": [
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "monodromy_N_trunc": 1200,
+        "monodromy_loop_radius": "1/3",
+        "monodromy_targets_n": [
+          17,
+          289
+        ]
+      },
+      "unseen_signed_mixtures": [
+        {
+          "id": "MIX-U1",
+          "base": 7,
+          "grades_K": [
+            0,
+            1,
+            2
+          ],
+          "coeffs": [
+            3,
+            -5,
+            2
+          ],
+          "sequence_kinds": [
+            "von_mangoldt",
+            "non_lambda_weighted_prime_power"
+          ],
+          "nearest_branch_targets_n0": [
+            2,
+            5,
+            11,
+            25
+          ],
+          "monodromy_N_trunc": 1000,
+          "monodromy_loop_radius": "1/4",
+          "vandermonde_even_orders_r": [
+            4,
+            6,
+            8
+          ]
+        },
+        {
+          "id": "MIX-U2",
+          "base": 11,
+          "grades_K": [
+            0,
+            1,
+            2
+          ],
+          "coeffs": [
+            1,
+            -2,
+            3
+          ],
+          "sequence_kinds": [
+            "von_mangoldt"
+          ],
+          "nearest_branch_targets_n0": [
+            3,
+            7
+          ],
+          "monodromy_N_trunc": 1000,
+          "monodromy_loop_radius": "1/4",
+          "vandermonde_even_orders_r": [
+            4,
+            6,
+            8
+          ]
+        }
+      ]
+    },
+    "section_3b_altered_euler_quotient": {
+      "unseen_cases": [
+        {
+          "id": "FN-U1",
+          "N": 23,
+          "t": "3/10",
+          "z_log_deriv_points": [
+            {
+              "z_re": "13/5",
+              "z_im": "3/4"
+            },
+            {
+              "z_re": "7/2",
+              "z_im": "9/5"
+            }
+          ],
+          "winding_radius": "1/25",
+          "strip_pole_check_zero_index": 1
+        },
+        {
+          "id": "FN-U2",
+          "N": 29,
+          "t": "7/5",
+          "z_log_deriv_points": [
+            {
+              "z_re": "13/5",
+              "z_im": "3/4"
+            },
+            {
+              "z_re": "7/2",
+              "z_im": "9/5"
+            }
+          ],
+          "winding_radius": "1/25",
+          "strip_pole_check_zero_index": 1
+        },
+        {
+          "id": "FN-U3",
+          "N": 37,
+          "t": "11/4",
+          "z_log_deriv_points": [
+            {
+              "z_re": "13/5",
+              "z_im": "3/4"
+            },
+            {
+              "z_re": "7/2",
+              "z_im": "9/5"
+            }
+          ],
+          "winding_radius": "1/25",
+          "strip_pole_check_zero_index": 1
+        }
+      ],
+      "unseen_weighted_divisor_n_range": [
+        301,
+        450
+      ],
+      "full_induction_n_max": 450,
+      "dirichlet_series_N_cut": 1200
+    },
+    "section_4a_divisor_phase_and_pole_order": {
+      "unseen_presummation_primes": [
+        17,
+        23
+      ],
+      "unseen_presummation_n": [
+        17,
+        289,
+        391
+      ],
+      "unseen_actual_critical_zeros": [
+        5,
+        6
+      ],
+      "unseen_actual_k_orders": [
+        0,
+        1,
+        2
+      ],
+      "actual_zero_contour_radius": "1/20",
+      "unseen_synthetic_multiorder_center": {
+        "z_re": "13/20",
+        "z_im": "19/5"
+      },
+      "unseen_synthetic_multiplicities": [
+        1,
+        2,
+        3
+      ],
+      "synthetic_contour_radius": "1/16",
+      "unseen_directional_slopes_lambda": [
+        "1/3",
+        "-1/2",
+        "2"
+      ],
+      "singular_slope_lambda": "-1",
+      "directional_steps_h": [
+        "1/100",
+        "1/1000"
+      ]
+    },
+    "section_4b_positive_quadratic_quantity": {
+      "unseen_cu_n_range": [
+        251,
+        600
+      ],
+      "unseen_cu_u_values": [
+        "37/100",
+        "-83/100",
+        "171/100"
+      ],
+      "unseen_Cu_dirichlet_points": [
+        {
+          "z_re": "11/4",
+          "z_im": "7/5",
+          "u": "37/100"
+        },
+        {
+          "z_re": "13/5",
+          "z_im": "11/4",
+          "u": "-83/100"
+        },
+        {
+          "z_re": "3",
+          "z_im": "5/3",
+          "u": "171/100"
+        }
+      ],
+      "Cu_dirichlet_N_cut": 1000,
+      "Eu_dirichlet_P_cut": 10000,
+      "unseen_Eu_strip_holomorphy_points": [
+        {
+          "z_re": "3/5",
+          "z_im": "17/10",
+          "u": "37/100"
+        },
+        {
+          "z_re": "3/4",
+          "z_im": "13/5",
+          "u": "-83/100"
+        },
+        {
+          "z_re": "7/10",
+          "z_im": "11/3",
+          "u": "171/100"
+        }
+      ],
+      "Eu_strip_accelerated_P_cut": 25000,
+      "unseen_Eu_boundary_probe_deltas_above_half": [
+        "1/50",
+        "1/200",
+        "1/800"
+      ],
+      "Eu_boundary_probe_u": "37/100",
+      "landau_z1_double_pole_u": "37/100",
+      "landau_z1_contour_radius": "1/12",
+      "coalescence_zero_index": 5,
+      "coalescence_u_values": [
+        "1/10",
+        "1/50",
+        "1/250"
+      ],
+      "coalescence_z_offset": "1/500"
+    },
+    "section_4c_transfer_attempt_and_altered_control": {
+      "unseen_linear_profile_C1": {
+        "z_re": "9/4",
+        "z_im": "4/5",
+        "u": "37/100",
+        "operator_terms": [
+          {
+            "K": "0",
+            "b_re": "1",
+            "b_im": "0"
+          },
+          {
+            "K": "1",
+            "b_re": "-1/2",
+            "b_im": "0"
+          },
+          {
+            "K": "-1",
+            "b_re": "1/3",
+            "b_im": "0"
+          }
+        ],
+        "N_G_cut": 800,
+        "mellin_s_max": 10,
+        "offline_pole_center": {
+          "z_re": "13/20",
+          "z_im": "19/5"
+        }
+      },
+      "unseen_H_psd_cases": [
+        {
+          "id": "H-U1",
+          "X": "5/2",
+          "R": 200,
+          "grades_K": [
+            "-1",
+            "0",
+            "1",
+            "sqrt(2)"
+          ],
+          "u": "37/100"
+        },
+        {
+          "id": "H-U2",
+          "X": "7/4",
+          "R": 260,
+          "grades_K": [
+            "-1/2",
+            "0",
+            "1/2",
+            "1"
+          ],
+          "u": "-83/100"
+        },
+        {
+          "id": "H-U3",
+          "X": "9/2",
+          "R": 220,
+          "grades_K": [
+            "0",
+            "1/2",
+            "1",
+            "sqrt(2)"
+          ],
+          "u": "171/100"
+        }
+      ],
+      "unseen_K_mellin_grades_K": [
+        "-1/2",
+        "0",
+        "1/2",
+        "1"
+      ],
+      "unseen_K_mellin_s_max": 10,
+      "unseen_K_real_psd_x": [
+        "-3/2",
+        "1/2",
+        "5/2",
+        "7/2"
+      ],
+      "unseen_K_complex_critical_zero_indices": [
+        2,
+        3,
+        5
+      ],
+      "unseen_K_complex_offline_point": {
+        "z_re": "13/20",
+        "z_im": "19/5"
+      },
+      "unseen_altered_control_C4_cases": [
+        {
+          "id": "C4-U1",
+          "N": 23,
+          "t": "3/10",
+          "u": "37/100",
+          "n_max_v1": 350,
+          "H_X": "5/2",
+          "H_R": 200,
+          "H_grades_K": [
+            "-1",
+            "0",
+            "1"
+          ],
+          "P_eu_alt_cut": 15000,
+          "double_pole_contour_r": "1/25",
+          "v2_search_p_max": 1000
+        },
+        {
+          "id": "C4-U2",
+          "N": 29,
+          "t": "7/5",
+          "u": "-83/100",
+          "n_max_v1": 350,
+          "H_X": "7/4",
+          "H_R": 200,
+          "H_grades_K": [
+            "-1/2",
+            "0",
+            "1/2"
+          ],
+          "P_eu_alt_cut": 15000,
+          "double_pole_contour_r": "1/25",
+          "v2_search_p_max": 1000
+        }
+      ]
+    }
+  },
+  "gate_honesty_policy": {
+    "parent_subgate_status_expected": "OPEN",
+    "secondary_obligation_status_expected": "OPEN",
+    "tc_programme_proved_expected": false,
+    "rh_proved_expected": false,
+    "global_energy_improvement_claimed_expected": false
+  },
+  "protocol_sha256": "57b907ebe9dd6191c05f0529fffdbc06e9aa8ac4efeeb084d2436e3258a3ab15"
+}

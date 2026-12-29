@@ -76,6 +76,7 @@ FORMAL_SOURCE_FILES = [
     "formal/RiemannScope/ScalarFeatureCompensation.lean",
     "formal/RiemannScope/TrivialZeroArithmeticCompatibility.lean",
     "formal/RiemannScope/LimitSurvivalMonodromyBand.lean",
+    "formal/RiemannScope/SameZeroGradeReversal.lean",
 ]
 
 
