@@ -167,26 +167,18 @@ def test_tc068_live_core_identities_and_controls() -> None:
 
 
 def test_tc068_full_artifact_validation_and_error_budgets(tc068_artifact: dict) -> None:
-    """Validate complete data/tc_tau_duality_single_constituent.json artifact fail-closed."""
-    lean_exists = TC068_LEAN_PATH.exists()
-    # Flip to True once Commit 3 formal/build_report.json includes TauDualitySingleConstituent.lean
-    rep_path = REPO_ROOT / "formal" / "build_report.json"
-    require_report = False
-    if lean_exists and rep_path.exists():
-        rep = json.loads(rep_path.read_text(encoding="utf-8"))
-        if "formal/RiemannScope/TauDualitySingleConstituent.lean" in (
-            rep.get("formal_source_hashes") or {}
-        ):
-            require_report = True
-
-    res = validate_tc068_artifact_fail_closed(
-        tc068_artifact,
-        require_lean_module=lean_exists,
-        require_formal_build_report=require_report,
-    )
+    """Validate complete data/tc_tau_duality_single_constituent.json artifact fail-closed
+    under default strict Lean + formal/build_report.json enforcement."""
+    assert TC068_LEAN_PATH.exists(), "Missing formal/RiemannScope/TauDualitySingleConstituent.lean"
+    res = validate_tc068_artifact_fail_closed(tc068_artifact)
     assert res["validated"] is True
     assert res["certified_arb_ball_count"] >= 600
     assert tc068_artifact["artifact_metrics"]["five_channel_error_budget_count"] >= 8
+    lean_a = tc068_artifact["section_7"]["lean_module_audit"]
+    assert lean_a["present_in_formal_build_report"] is True
+    assert lean_a["formal_build_report_hash_matches"] is True
+    assert lean_a["formal_build_report_status"] == "passed"
+    assert int(lean_a["project_theorem_declarations_compiled"]) >= 871
     assert tc068_artifact["primary_obligation_status"] == "OPEN"
     assert tc068_artifact["parent_subgate_status"] == "OPEN"
     assert tc068_artifact["secondary_obligation_status"] == "OPEN"
@@ -201,17 +193,14 @@ def test_tc068_full_artifact_validation_and_error_budgets(tc068_artifact: dict) 
 
 
 def test_tc068_adversarial_fail_closed_artifact_mutations(tc068_artifact: dict) -> None:
-    """Verify 36 distinct adversarial mutations are ALL rejected fail-closed by
-    validate_tc068_artifact_fail_closed."""
-    lean_exists = TC068_LEAN_PATH.exists()
+    """Verify 42 distinct adversarial mutations are ALL rejected fail-closed by
+    default validate_tc068_artifact_fail_closed (including formal/build_report.json gates)."""
 
-    def _expect_fail(mutator, req_lean: bool = lean_exists, req_rep: bool = False) -> None:
+    def _expect_fail(mutator) -> None:
         bad = copy.deepcopy(tc068_artifact)
         mutator(bad)
         with pytest.raises(ValueError):
-            validate_tc068_artifact_fail_closed(
-                bad, require_lean_module=req_lean, require_formal_build_report=req_rep
-            )
+            validate_tc068_artifact_fail_closed(bad)
 
     # M1-M5: Top-level provenance & master flag
     _expect_fail(lambda a: a.__setitem__("task_id", "TASK-TC-067"))
@@ -340,36 +329,24 @@ def test_tc068_adversarial_fail_closed_artifact_mutations(tc068_artifact: dict) 
         ].update({"lower_dec": "0.0", "upper_dec": "0.0", "mid_float": 0.0, "rad_float_outward": 0.0, "arb_ball_str": "0"})
     )
 
-    # M34-M36: Section 7 errata, Lean static hygiene, & formal_build_report gate
+    # M34-M36 + M42: Section 7 errata, Lean static hygiene, & formal_build_report gates
     _expect_fail(
         lambda a: a["section_7"]["errata_7a_plancherel_small_X"][
             "target_limit_neg_81_64_D3"
         ].update({"lower_dec": "0.1", "upper_dec": "0.2", "mid_float": 0.15, "rad_float_outward": 0.1, "arb_ball_str": "[0.15 +/- 0.1]"})
     )
     _expect_fail(
-        lambda a: a["section_7"]["lean_module_audit"].update(
-            {"exists": True, "static_clean": True, "sorry_count": 1, "theorem_or_lemma_count": 6}
-        ),
-        req_lean=True,
+        lambda a: a["section_7"]["lean_module_audit"].__setitem__("sorry_count", 1)
     )
     _expect_fail(
-        lambda a: a["section_7"]["lean_module_audit"].update(
-            {
-                "exists": True,
-                "static_clean": True,
-                "sorry_count": 0,
-                "admit_count": 0,
-                "custom_axiom_count": 0,
-                "banned_circle_tokens": [],
-                "theorem_or_lemma_count": 6,
-                "present_in_formal_build_report": True,
-                "formal_build_report_hash_matches": False,
-                "formal_build_report_status": "passed",
-                "project_theorem_declarations_compiled": 871,
-            }
-        ),
-        req_lean=True,
-        req_rep=True,
+        lambda a: a["section_7"]["lean_module_audit"].__setitem__(
+            "formal_build_report_hash_matches", False
+        )
+    )
+    _expect_fail(
+        lambda a: a["section_7"]["lean_module_audit"].__setitem__(
+            "present_in_formal_build_report", False
+        )
     )
 
 

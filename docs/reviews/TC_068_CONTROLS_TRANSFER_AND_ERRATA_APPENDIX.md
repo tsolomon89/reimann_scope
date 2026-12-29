@@ -5,12 +5,13 @@
 - **Role / File Owner**: `@analytic-lit` (Technical Appendix Lead — §§5B, 5C, 6, and §7 TC-067 Errata)
 - **Main Review Counterpart**: [`TC_068_TAU_DUALITY_SINGLE_CONSTITUENT.md`](./TC_068_TAU_DUALITY_SINGLE_CONSTITUENT.md) (Primary Obligation Questions I–II, §§2A–D, §3, §4A–C, §5A, 6-row diagnostic matrix, and final synthesis)
 - **Source Availability Note**: The external note `TC-067-review.pdf` (6 pp, 29 Dec 2026) was **not** supplied in the workspace or attachments. Every control, claim, formula, and erratum below is derived from first principles against the task mandate and verified repository baseline `5ef0cf4805761a9b91d855ef3f73842c88e2a2c0` (`TC_067_SAME_ZERO_GRADE_REVERSAL.md`, `TC_067_DIVISOR_PHASE_QUADRATIC_TRANSFER_ANALYSIS.md`, `formal/RiemannScope/SameZeroGradeReversal.lean`, `tc/same_zero_grade_reversal.py`, and `.agents/claims/reviews/TC-067-derivation-review.md`).
-- **Status**: `ROUND_2_SYNCED_PRE_COMMIT_2` (Round 1 independently cleared by `@math-auditor` `#211` and `@tau-challenger` `#212`; synced with compiled Lean 4 `#L`-anchors from `formal/RiemannScope/TauDualitySingleConstituent.lean` `#215` [`ROUND1_LEAN_PASS` `#217`] and certified 256-bit Arb `tc-enclosure` tables from `data/tc_tau_duality_single_constituent.json` `#216` [`ROUND1_ARB_SUITE_PASS` `#217`]; post-Commit-3 `formal/build_report.json` `report_hash` & regenerated artifact SHA-256 will be stamped before Commit Checkpoint #4)
+- **Status**: `AWAITING_INDEPENDENT_REVIEW` (`ROUND_2_FINAL_PRE_COMMIT_4`: Round 1 independently cleared by `@math-auditor` `#211`, `#217`, `#223`, `@tau-challenger` `#212`, `#220`, and `@num-verifier` `#219`; stamped with Commit Checkpoints #1–#3 SHAs, clean `formal/build_report.json` `report_hash` [`871` compiled theorems], and post-Commit-3 regenerated `require_formal_build_report=True` Arb artifact; awaiting Round 2 independent verification & signoff)
 - **Separated Governance Flags**:
   - `PRIMARY_OBLIGATION` (*Why must $\tau$ itself force the two reflections to agree at one constituent?* — Question II): **`OPEN`**
   - `SUBGATE-TC-043A`: **`OPEN`**
   - `OBL-CT-001A`: **`OPEN`**
   - `LEM-TC067-SINGLE-ZERO-REVERSAL-TRANSFER`: **`OPEN`**
+  - `LEM-TC068-TAU-SINGLE-CONSTITUENT-REFLECTION-AGREEMENT`: **`OPEN`**
   - `tc_programme_proved`: **`false`**
   - `rh_proved`: **`false`**
   - `global_energy_improvement_claimed`: **`false`**
@@ -356,7 +357,7 @@ All three errata are additionally witnessed on preregistered `FRESH_UNSEEN` inpu
 
 ---
 
-## 5. Round 2 Synchronization & Provenance Registry (Pre-Commit-2 Snapshot)
+## 5. Round 2 Final Synchronization & Post-Commit-3 Provenance Registry
 
 ### 5.1 Lean 4 `#L`-Anchor & Theorem Boundary Index (`formal/RiemannScope/TauDualitySingleConstituent.lean`)
 
@@ -370,14 +371,18 @@ All three errata are additionally witnessed on preregistered `FRESH_UNSEEN` inpu
 | `errataNonInvariantPolyP0` | [`#L179`](../../formal/RiemannScope/TauDualitySingleConstituent.lean#L179) | §4 (§7) | `PROVED_IN_LEAN` def |
 | `sec7_tc067_errata_formal_witnesses_tc068` *(Theorem 6)* | [`#L2256`](../../formal/RiemannScope/TauDualitySingleConstituent.lean#L2256) | §4 (§7) | `PROVED_IN_LEAN` (`0` sorry; `[propext, Classical.choice, Quot.sound]`) |
 
-### 5.2 Cryptographic Provenance Snapshot (Pre-Commit-2; Final Post-Commit-3 Stamp Pending Before Commit Checkpoint #4)
+### 5.2 Final Post-Commit-3 Cryptographic Provenance Registry (Pre-Commit-4)
 
 - **Worktree Base Commit (`main`, `TC-067` merge)**: `5ef0cf4805761a9b91d855ef3f73842c88e2a2c0`
-- **Commit Checkpoint #1 (Frozen Protocol Registration)**: `8a67c49e130de84eb1fbc75541310e3aed28f6e7` (`TC068-TAU-DUALITY-SINGLE-CONSTITUENT-PROTOCOL-V1`, canonical `protocol_sha256 = 09b6c5e20c4cb74d1720b5a6034e6ce2e5a9a77d106828be9051308a6dbaddef`, file LF SHA-256 `c91ad835e0b18b5103fef8fda486fbd71b7af65fdb4f1d0f5aeb1894f17f9d58`)
+- **Commit Checkpoint #1 (Frozen Protocol Registration)**: `8a67c49e130de84eb1fbc75541310e3aed28f6e7` (`TC068-TAU-DUALITY-SINGLE-CONSTITUENT-PROTOCOL-V1`, `670` lines, canonical `protocol_sha256 = 09b6c5e20c4cb74d1720b5a6034e6ce2e5a9a77d106828be9051308a6dbaddef`, file LF SHA-256 `c91ad835e0b18b5103fef8fda486fbd71b7af65fdb4f1d0f5aeb1894f17f9d58`)
+- **Commit Checkpoint #2 (Lean 4 Formalization, Arb Suite, Tests & Synced Reviews)**: `49e5b32c0e7fce7a0f0f1c6d1348e9c193e105da`
+- **Commit Checkpoint #3 (Clean `formal/build_report.json`, NO `--allow-dirty`)**: `d10e8581f8c4f5642a5f81821615a65d4d3ca207`
+  - `formal/build_report.json` (`75` lines): `status = "passed"`, `exit_code = 0`, `producing_git_commit = 49e5b32c0e7fce7a0f0f1c6d1348e9c193e105da`, `project_theorem_declarations_compiled = 871` (`50` formal sources), `report_hash = 39538f169ebeaa93489d649f127ff0fa3e1040df066f8224ac7deaab43b78472`, file LF SHA-256 `8cb2f7560cdd0cccbf85754ce85bcd3a319e6ddafc115471681a14a74e906fab`
 - **Lean 4 Module (`formal/RiemannScope/TauDualitySingleConstituent.lean`, `2,447` lines)**: LF SHA-256 `1b15212238d244f62cb4ee19e3397f69b9a57abad2b888051f7e5552e0722060` (`6` public theorems, `871` compiled project theorem declarations, `0` sorry, `[propext, Classical.choice, Quot.sound]`; `ROUND1_LEAN_PASS` `#217`)
-- **Arb Verification Module (`tc/tau_duality_single_constituent.py`, `4,880` lines)**: LF SHA-256 `d05bf43beabffa1121e3565036bc525c72c34c09818007b489545a7491889c76` (`ROUND1_ARB_SUITE_PASS` `#217`)
-- **Round 1 Arb Artifact (`data/tc_tau_duality_single_constituent.json`, `10,730` lines, `1,151` certified Arb balls, `8` 5-channel budgets, `9/9` sections PASS)**: LF SHA-256 `d5e7050e4aaaab3bce8c2d8d3837d03acefcb9ac8afc42499f42a36a819dd954` *(pre-Commit-3; will be regenerated with `require_formal_build_report=True` and re-stamped alongside Commit #2/#3 SHAs and `formal/build_report.json` `report_hash` before Commit Checkpoint #4)*
-- **Fail-Closed Test Suite (`tests/test_tc_tau_duality_single_constituent.py`, `453` lines)**: LF SHA-256 `9b653f9ae13986e3fd0403dda3cae01114226c42d69adde0c0c9a5595e89e09c`
+- **Post-Commit-3 Arb Verification Module (`tc/tau_duality_single_constituent.py`, `4,928` lines, default `require_formal_build_report=True`)**: LF SHA-256 `e4f857aa8db31775976fc45e50e14b943dfad0bd50f487c3137ce3e776e8e1f2`
+- **Post-Commit-3 Certified Arb Artifact (`data/tc_tau_duality_single_constituent.json`, `10,730` lines, `git_head_commit = d10e8581f8c4f5642a5f81821615a65d4d3ca207`)**: LF SHA-256 `bd4e5c2c463fb330ac685384a8c1cef9eb25a13c11e54994230322ceb6a1d122` (`1,151` certified Arb balls, `8` 5-channel error budgets, `9/9` sections PASS, `present_in_formal_build_report = True`, `formal_build_report_hash_matches = True`, `project_theorem_declarations_compiled = 871`)
+- **Post-Commit-3 Fail-Closed Test Suite (`tests/test_tc_tau_duality_single_constituent.py`, `463` lines, `42/42` adversarial fail-closed mutations, default `require_formal_build_report=True`)**: LF SHA-256 `feff86dd014bfa4f5842e2b7500e4774c032d688e31eff48b74abeb868e4a760`
+- **Companion Appendix Enclosure Verification**: `155 / 155` outward-rounded `<!-- tc-enclosure: path="..." -->` tags verified against `bd4e5c2c463fb330ac685384a8c1cef9eb25a13c11e54994230322ceb6a1d122` (`verified = True`, `0` mismatches, `0` untagged intervals, `0` banned half-turn tokens, `16 / 16` Lean `#L`-anchors verified exact on disk).
 
 ### Separated Governance Decisions
 
@@ -385,6 +390,7 @@ All three errata are additionally witnessed on preregistered `FRESH_UNSEEN` inpu
 2. **`SUBGATE-TC-043A`**: **`OPEN`**
 3. **`OBL-CT-001A`**: **`OPEN`**
 4. **`LEM-TC067-SINGLE-ZERO-REVERSAL-TRANSFER`**: **`OPEN`**
-5. **TC Cross-Grade Programme**: **`OPEN` (`tc_programme_proved = false`)**
-6. **Riemann Hypothesis**: **`rh_proved = false`**
-7. **Global Energy Improvement**: **`global_energy_improvement_claimed = false`**
+5. **`LEM-TC068-TAU-SINGLE-CONSTITUENT-REFLECTION-AGREEMENT`**: **`OPEN`**
+6. **TC Cross-Grade Programme**: **`OPEN` (`tc_programme_proved = false`)**
+7. **Riemann Hypothesis**: **`rh_proved = false`**
+8. **Global Energy Improvement**: **`global_energy_improvement_claimed = false`**

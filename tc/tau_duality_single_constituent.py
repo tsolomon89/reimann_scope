@@ -4067,7 +4067,7 @@ def verify_section_7_tc067_errata_lean_and_honest_gates(
     refined_zeros: Dict[int, arb],
     repo_root: Path = REPO_ROOT,
     require_lean_module: bool = True,
-    require_formal_build_report: bool = False,
+    require_formal_build_report: bool = True,
     prec_bits: int = 256,
 ) -> Dict[str, Any]:
     """Section 7: Certify TC-067 Page-6 Errata witnesses (7a, 7b, 7c), live Lean 4 static &
@@ -4370,7 +4370,7 @@ def build_tc068_artifact(
     protocol_path: Path = TC068_PROTOCOL_PATH,
     repo_root: Path = REPO_ROOT,
     require_lean_module: bool = True,
-    require_formal_build_report: bool = False,
+    require_formal_build_report: bool = True,
 ) -> Dict[str, Any]:
     """Execute the full TC-068 certified Arb verification pipeline and return the JSON-ready artifact."""
     proto = json.loads(protocol_path.read_text(encoding="utf-8"))
@@ -4496,7 +4496,7 @@ def validate_tc068_artifact_fail_closed(
     artifact: Dict[str, Any],
     repo_root: Path = REPO_ROOT,
     require_lean_module: bool = True,
-    require_formal_build_report: bool = False,
+    require_formal_build_report: bool = True,
 ) -> Dict[str, Any]:
     """Comprehensive fail-closed validator enforcing EVERY provenance, schema, Arb ball 3-rep,
     5-channel error budget, exact Fraction numerical relation across all 9 sections, Lean hygiene,
@@ -4893,15 +4893,14 @@ def validate_tc068_artifact_fail_closed(
 
 
 def main() -> None:
-    lean_exists = TC068_LEAN_PATH.exists()
     artifact = build_tc068_artifact(
-        require_lean_module=lean_exists,
-        require_formal_build_report=False,
+        require_lean_module=True,
+        require_formal_build_report=True,
     )
     val_summary = validate_tc068_artifact_fail_closed(
         artifact,
-        require_lean_module=lean_exists,
-        require_formal_build_report=False,
+        require_lean_module=True,
+        require_formal_build_report=True,
     )
     serialized = json.dumps(artifact, indent=2, ensure_ascii=True) + "\n"
     TC068_ARTIFACT_PATH.write_text(serialized, encoding="utf-8", newline="\n")
@@ -4912,8 +4911,12 @@ def main() -> None:
     print(
         f"5-channel budgets   : {artifact['artifact_metrics']['five_channel_error_budget_count']}"
     )
+    lean_a = artifact["section_7"]["lean_module_audit"]
     print(
-        f"Lean module present : {lean_exists} (static_clean={artifact['section_7']['lean_module_audit']['static_clean']})"
+        f"Lean build report   : present={lean_a['present_in_formal_build_report']} "
+        f"hash_match={lean_a['formal_build_report_hash_matches']} "
+        f"status={lean_a['formal_build_report_status']} "
+        f"theorems={lean_a['project_theorem_declarations_compiled']}"
     )
     print(
         f"All checks passed   : {artifact['all_mathematical_and_numerical_checks_pass']}"
