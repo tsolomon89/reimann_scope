@@ -2430,7 +2430,7 @@ def verify_section_5_lean_audit_and_honest_gates(
     proto: Dict[str, Any],
     repo_root: Path = REPO_ROOT,
     require_lean_module: bool = True,
-    require_formal_build_report: bool = False,
+    require_formal_build_report: bool = True,
 ) -> Dict[str, Any]:
     """Section 5: Live Lean 4 static & build_report.json audit, review-document hygiene,
     and strict STOP-BEFORE-RH + honest open/false governance flags."""
@@ -2537,7 +2537,7 @@ def build_tc068r_artifact(
     protocol_path: Path = TC068R_PROTOCOL_PATH,
     repo_root: Path = REPO_ROOT,
     require_lean_module: bool = True,
-    require_formal_build_report: bool = False,
+    require_formal_build_report: bool = True,
 ) -> Dict[str, Any]:
     """Execute the full TC-068R certified Arb verification pipeline (STOP-BEFORE-RH)."""
     proto = json.loads(protocol_path.read_text(encoding="utf-8"))
@@ -2644,7 +2644,7 @@ def validate_tc068r_artifact_fail_closed(
     artifact: Dict[str, Any],
     repo_root: Path = REPO_ROOT,
     require_lean_module: bool = True,
-    require_formal_build_report: bool = False,
+    require_formal_build_report: bool = True,
 ) -> Dict[str, Any]:
     """Comprehensive fail-closed validator enforcing EVERY provenance, schema, Arb ball 3-rep,
     5-channel error budget, exact Fraction numerical relation across all 6 sections, Lean hygiene,
@@ -2975,13 +2975,13 @@ def validate_tc068r_artifact_fail_closed(
 def main() -> None:
     lean_exists = TC068R_LEAN_PATH.exists()
     artifact = build_tc068r_artifact(
-        require_lean_module=lean_exists,
-        require_formal_build_report=False,
+        require_lean_module=True,
+        require_formal_build_report=True,
     )
     val_summary = validate_tc068r_artifact_fail_closed(
         artifact,
-        require_lean_module=lean_exists,
-        require_formal_build_report=False,
+        require_lean_module=True,
+        require_formal_build_report=True,
     )
     serialized = json.dumps(artifact, indent=2, ensure_ascii=True) + "\n"
     TC068R_ARTIFACT_PATH.write_text(serialized, encoding="utf-8", newline="\n")

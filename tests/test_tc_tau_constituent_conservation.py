@@ -168,16 +168,18 @@ def test_tc068r_live_core_identities_and_controls() -> None:
 
 
 def test_tc068r_full_artifact_validation_and_error_budgets(tc068r_artifact: dict) -> None:
-    """Validate complete data/tc_tau_constituent_conservation.json artifact fail-closed."""
-    lean_exists = TC068R_LEAN_PATH.exists()
-    res = validate_tc068r_artifact_fail_closed(
-        tc068r_artifact,
-        require_lean_module=lean_exists,
-        require_formal_build_report=False,
-    )
+    """Validate complete data/tc_tau_constituent_conservation.json artifact fail-closed
+    under default strict Lean + formal/build_report.json enforcement."""
+    assert TC068R_LEAN_PATH.exists(), "Missing formal/RiemannScope/TauConstituentConservation.lean"
+    res = validate_tc068r_artifact_fail_closed(tc068r_artifact)
     assert res["validated"] is True
     assert res["certified_arb_ball_count"] >= 350
     assert tc068r_artifact["artifact_metrics"]["five_channel_error_budget_count"] >= 4
+    lean_a = tc068r_artifact["section_5"]["lean_module_audit"]
+    assert lean_a["present_in_formal_build_report"] is True
+    assert lean_a["formal_build_report_hash_matches"] is True
+    assert lean_a["formal_build_report_status"] == "passed"
+    assert int(lean_a["project_theorem_declarations_compiled"]) >= 876
     assert tc068r_artifact["stop_before_rh_enforced"] is True
     assert tc068r_artifact["parent_subgate_status"] == "OPEN"
     assert tc068r_artifact["secondary_obligation_status"] == "OPEN"
@@ -194,23 +196,15 @@ def test_tc068r_full_artifact_validation_and_error_budgets(tc068r_artifact: dict
 
 
 def test_tc068r_adversarial_fail_closed_artifact_mutations(tc068r_artifact: dict) -> None:
-    """Verify 45 distinct adversarial mutations are ALL rejected fail-closed by
-    validate_tc068r_artifact_fail_closed across all 6 sections and governance flags."""
-    lean_exists = TC068R_LEAN_PATH.exists()
+    """Verify 46 distinct adversarial mutations are ALL rejected fail-closed by default
+    validate_tc068r_artifact_fail_closed across all 6 sections, governance flags, and
+    strict formal/build_report.json enforcement."""
 
-    def _expect_fail(
-        mutator,
-        req_lean: bool = lean_exists,
-        req_report: bool = False,
-    ) -> None:
+    def _expect_fail(mutator) -> None:
         bad = copy.deepcopy(tc068r_artifact)
         mutator(bad)
         with pytest.raises(ValueError):
-            validate_tc068r_artifact_fail_closed(
-                bad,
-                require_lean_module=req_lean,
-                require_formal_build_report=req_report,
-            )
+            validate_tc068r_artifact_fail_closed(bad)
 
     def _ball_patch(lo: str, hi: str) -> dict:
         lo_f, hi_f = float(lo), float(hi)
@@ -374,17 +368,19 @@ def test_tc068r_adversarial_fail_closed_artifact_mutations(tc068r_artifact: dict
         ].update(_ball_patch("0.5", "0.6"))
     )
 
-    # M41-M45: Section 5 Lean/report/gates + #270 fail-closed hardening (T_r == tau & ng paired ratio)
+    # M41-M46: Section 5 Lean/report/gates + #270 fail-closed hardening (T_r == tau & ng paired ratio)
     _expect_fail(
-        lambda a: a["section_5"]["lean_module_audit"].__setitem__("sorry_count", 1),
-        req_lean=True,
+        lambda a: a["section_5"]["lean_module_audit"].__setitem__("sorry_count", 1)
     )
     _expect_fail(
         lambda a: a["section_5"]["lean_module_audit"].__setitem__(
             "formal_build_report_hash_matches", False
-        ),
-        req_lean=False,
-        req_report=True,
+        )
+    )
+    _expect_fail(
+        lambda a: a["section_5"]["lean_module_audit"].__setitem__(
+            "present_in_formal_build_report", False
+        )
     )
     _expect_fail(
         lambda a: a["section_5"]["honest_gate_status"].__setitem__("rh_proved", True)

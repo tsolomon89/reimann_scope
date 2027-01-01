@@ -11,7 +11,7 @@
   - `docs/reviews/TC_068_TAU_DUALITY_SINGLE_CONSTITUENT.md`: LF SHA-256 `f2f843f3ff2653279d0d1a471d55ff3bd7b2727be2ef5ab83e9e08631e4a632e`
   - `docs/reviews/TC_068_CONTROLS_TRANSFER_AND_ERRATA_APPENDIX.md`: LF SHA-256 `26d589b32f4f033f0be9768b7594d97733f27edd93eee95ee6dd919c02f587c9`
   - `.agents/claims/reviews/TC-068-derivation-review.md`: LF SHA-256 `68192c4fc1fe92c90ff9ed5dd8631056775cb35f4c5b969bcf3b29108860a825`
-- **Status**: `ROUND_2_SYNCED_PRE_COMMIT_2` (all Round 1 independent audits `PASS` — `#265–#266`, `#269–#270`, `#274`; synced with `formal/RiemannScope/TauConstituentConservation.lean` `25/25` `#L`-anchors, `4f7d3eaf...`, `876` total theorems, `0 sorry`, and `125` certified 256-bit Arb `tc-enclosure` tags from `data/tc_tau_constituent_conservation.json`, `e54364d3...`; Commit #2/#3 SHAs, `formal/build_report.json` `report_hash`, and post-Commit-3 regenerated artifact digests pending post-Commit-3 stamp before Commit Checkpoint #4)
+- **Status**: `AWAITING_INDEPENDENT_REVIEW` (`ROUND_2_FINAL_PRE_COMMIT_4`; all Round 1 & Pre-Commit-2 audits `PASS` — `#265–#266`, `#269–#270`, `#274`, `#277–#278`; anchored to Commit 1 `6bd1350ccd1bd98733d7cb2c6b87bbcb6c3f4931`, Commit 2 `bd15a4b803b560c8812aea3b94eac3105ba5c522`, Commit 3 `005626197fd4a46cc550a82eaf4a3c870dc98fc0`, clean `formal/build_report.json` `report_hash = 05c3100f6b21d08cebd2dbb9bbb95e93aed39cce5fa9937f7776e46525559cbf` with `876` compiled theorems across `51` formal sources, `25/25` verified `TauConstituentConservation.lean` `#L`-anchors, and `125` certified 256-bit Arb `tc-enclosure` tags against post-Commit-3 regenerated `data/tc_tau_constituent_conservation.json` `4599a39c...` with `present_in_formal_build_report = True` and `formal_build_report_hash_matches = True`; awaiting Round 2 independent verification & signoff)
 - **Separated Governance Flags**:
   - `SUBGATE-TC-043A`: **`OPEN`**
   - `OBL-CT-001A`: **`OPEN`**
@@ -419,7 +419,7 @@ By the Herglotz Representation Theorem, saying $P(q) = 1 + 2\sum_{n \ge 1} w_n q
 
 ---
 
-## 5. Round 2 Lean 4 `#L`-Anchor Registry, Error Budgets, Pre-Commit-2 Provenance & Governance
+## 5. Round 2 Lean 4 `#L`-Anchor Registry, Error Budgets, Commit 1–3 & Post-Commit-3 Provenance & Governance
 
 ### 5.1 Complete Lean 4 `#L`-Anchor Registry (`formal/RiemannScope/TauConstituentConservation.lean`)
 
@@ -446,20 +446,24 @@ Compiled cleanly (`lake build`, `0` errors, `0` warnings, `876` total project th
 | **§3 Algebraic Grade Challenge** | `256` bits | `[0.023674385 +/- 1.00e-9]`<!-- tc-enclosure: path="section_3.error_budget.total_certified_upper_bound" --> |
 | **§4 Constituent `13`/`17`, Ch. A–C & Schwarz Converse** | `256` bits (`384` bits moments & contours) | `[5.04200398e-10 +/- 1.00e-18]`<!-- tc-enclosure: path="section_4.error_budget.total_certified_upper_bound" --> |
 
-### 5.3 Pre-Commit-2 Cryptographic Provenance Registry (Pending Post-Commit-3 `build_formal.py` Stamp)
+### 5.3 Cryptographic Provenance Registry (Commits 1–3 & Post-Commit-3 Regeneration — Ready for Commit Checkpoint #4)
 
-- **Branch & Commit 1 Anchor**: `task/tc-068r-tau-constituent-conservation` (branched from verified `main` `993ada6197d5011a42bcfa13fc9eacfe0fad9aa2`; Commit Checkpoint #1 frozen protocol `6bd1350ccd1bd98733d7cb2c6b87bbcb6c3f4931`, `protocol_sha256 = 32d93a4aceeee6a166e4fa140ca26c1dd49d39087e2d78d31a90017eedbbed0b`, LF SHA-256 `f7f45c97f9bf9436a880d55c3cfe24ce627e12bcca5b32331edf16c5809f867e`).
-- **Pre-Commit-2 Verified Worktree Digests (`RAW == LF`)**:
+- **Branch & Commit Checkpoints (`task/tc-068r-tau-constituent-conservation`, branched from verified `main` `993ada6197d5011a42bcfa13fc9eacfe0fad9aa2`)**:
+  - **Commit Checkpoint #1 (Frozen Preregistration Protocol)**: `6bd1350ccd1bd98733d7cb2c6b87bbcb6c3f4931` (`TC068R-TAU-CONSTITUENT-CONSERVATION-PROTOCOL-V1`, `protocol_sha256 = 32d93a4aceeee6a166e4fa140ca26c1dd49d39087e2d78d31a90017eedbbed0b`, LF SHA-256 `f7f45c97f9bf9436a880d55c3cfe24ce627e12bcca5b32331edf16c5809f867e`).
+  - **Commit Checkpoint #2 (Lean 4 Formalization, Arb Suite, Tests & Synced Reviews)**: `bd15a4b803b560c8812aea3b94eac3105ba5c522`.
+  - **Commit Checkpoint #3 (Clean `python scripts/build_formal.py` — `formal/build_report.json` ONLY)**: `005626197fd4a46cc550a82eaf4a3c870dc98fc0` (`producing_git_commit = bd15a4b803b560c8812aea3b94eac3105ba5c522`, `status = "passed"`, `exit_code = 0`, `project_theorem_declarations_compiled = 876` across `51` formal sources, `report_hash = 05c3100f6b21d08cebd2dbb9bbb95e93aed39cce5fa9937f7776e46525559cbf`, LF SHA-256 `ad739444e8de50510fd2bc62d2d1727f092dd847ba1f4a88e27bdea288693afb`).
+- **Verified Lean 4 & Formal-Build Digests (`RAW == LF`, Anchored at Commits 2–3)**:
   - `formal/RiemannScope/TauConstituentConservation.lean` (`1,739` lines): `4f7d3eaf5e16f2e06aaf622725d57c33c9e9055ba5c75756604acdcb861a2d6f`
   - `formal/RiemannScope.lean` (`50` imports): `b02f3c2860e740360875b8ae2113256e3bb7aee04b1150ea1d94a1b933e259c5`
   - `scripts/build_formal.py` (`51` sources): `0d2479ab87480b7fe6fc9160d5123a6aaa36ebfbb5963c57ecaeb85258bbe301`
   - `certification.py` (`51` sources): `5cfed9bd69383e851b4b826ffb8b15ed941014053894974bf71b51a9c7ebfc11`
   - `formal/RiemannScope/README.md` (Entry 32): `5de0017df90b0da7cdd8f91e7989d01ecd9cad1e6e5a8729b6f8d911dee6fae2`
-  - `tc/tau_constituent_conservation.py` (`3,005` lines): `1b2e7db4d4307bae3bee2592f4da3b8d7963dd230a8d5a7ed746ba4e6a428766`
-  - `data/tc_tau_constituent_conservation.json` (`375` Arb balls / `4` five-channel budgets): `e54364d3e59a1017c8083731c94eb1fcffa5960cd1888f9684ed2c6e39161247`
-  - `tests/test_tc_tau_constituent_conservation.py` (`45` fail-closed mutations): `b3fb92bf0cfd7db7a7b0a0f74a89d0e78221f60f6ac359729620abdf1b4c4627`
-  - `docs/reviews/TC_068R_TAU_ARITHMETIC_GEOMETRY_CONSERVATION.md` (`244` lines, `#273`): `498e727d5a558e37db2f4fdd396d51e882c52c6ce0929c7dc7ebf2b860340024`
-- **Pending Post-Commit-3 Stamp (Before Commit Checkpoint #4)**: Commit Checkpoint #2 & #3 SHAs, regenerated `formal/build_report.json` (`report_hash`, LF SHA-256, `producing_git_commit`, `876` compiled theorems), and post-Commit-3 `require_formal_build_report = True` regenerated Arb artifact/code/test hashes will replace these Pre-Commit-2 snapshots prior to Round 2 independent verification and Commit Checkpoint #4.
+  - `formal/build_report.json` (`876` compiled theorems, `51` sources): `ad739444e8de50510fd2bc62d2d1727f092dd847ba1f4a88e27bdea288693afb` (`report_hash = 05c3100f6b21d08cebd2dbb9bbb95e93aed39cce5fa9937f7776e46525559cbf`)
+- **Post-Commit-3 Regenerated Certified Arb & Test Digests (`RAW == LF`, Strict `require_formal_build_report = True`)**:
+  - `tc/tau_constituent_conservation.py` (`3,005` lines, default `require_formal_build_report = True`): `17d6c9f999927977a85ce5a20e8bc9f11e491caf23edbdaf48f64f821f91404b`
+  - `data/tc_tau_constituent_conservation.json` (`3,859` lines, `375` Arb balls, `4` five-channel budgets, `present_in_formal_build_report = True`, `formal_build_report_hash_matches = True`): `4599a39c894ee81a32d416dd59d19804610ac846259ef4b32162b1fc59aefd11`
+  - `tests/test_tc_tau_constituent_conservation.py` (`483` lines, `46` fail-closed mutations): `1e8610028158706b5e0e71149eb06386ba3500e5d115413e5f84510afcfef29e`
+- **Review Status**: Ready for Commit Checkpoint #4 and Round 2 independent derivation & numerical verification (companion to [`TC_068R_TAU_ARITHMETIC_GEOMETRY_CONSERVATION.md`](./TC_068R_TAU_ARITHMETIC_GEOMETRY_CONSERVATION.md); strictly `AWAITING_INDEPENDENT_REVIEW` until Round 2 signoff).
 
 ### 5.4 Separated Governance Decisions
 

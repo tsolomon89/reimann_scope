@@ -1,6 +1,6 @@
 {
   "queue_version": "1.0.0",
-  "active_task_id": "TASK-TC-068",
+  "active_task_id": "TASK-TC-068R",
   "tasks": [
     {
       "task_id": "TASK-TC-001",
@@ -2744,6 +2744,74 @@
       },
       "acceptance_criterion": "All 23 immutable upstream files (TC-061..TC-067 accepted protocols/artifacts/historical reviews & legacy_claim_manifest.json 82643cafd605492233c6c1e992b78c2c30d45f13) preserved byte-for-byte unchanged; Commit 1 frozen TC-068 protocol (8a67c49e130de84eb1fbc75541310e3aed28f6e7, canonical SHA-256 09b6c5e20c4cb74d1720b5a6034e6ce2e5a9a77d106828be9051308a6dbaddef, 28/28 SEEN vs FRESH_UNSEEN disjointness) strictly precedes unseen evaluation; formal/RiemannScope/TauDualitySingleConstituent.lean (1b15212238d244f62cb4ee19e3397f69b9a57abad2b888051f7e5552e0722060) compiles 20 public def + 6 public theorems + 29 private helpers with 0 sorry, 0 admit, [propext, Classical.choice, Quot.sound] only, and clean formal/build_report.json Commit 3 (d10e8581f8c4f5642a5f81821615a65d4d3ca207, 871 compiled theorems across 50 formal sources, report_hash 39538f169ebeaa93489d649f127ff0fa3e1040df066f8224ac7deaab43b78472); post-Commit-3 regenerated data/tc_tau_duality_single_constituent.json (bd4e5c2c463fb330ac685384a8c1cef9eb25a13c11e54994230322ceb6a1d122) certifies 1,151/1,151 256-bit Arb balls & 8/8 5-channel budgets (require_formal_build_report = True, present_in_formal_build_report = True, formal_build_report_hash_matches = True, 42/42 fail-closed mutations); 278/278 TC-068 review enclosures (123/123 main + 155/155 appendix) and 40 verified Lean #L-anchors (24 main + 16 appendix) verified with 0 bare circle-half tokens; Round 2 independent math-auditor, num-verifier, and tau-challenger PASS plus all repository gates passing; all governance flags strictly honest (PRIMARY_OBLIGATION OPEN, SUBGATE-TC-043A OPEN, OBL-CT-001A OPEN, LEM-TC067-SINGLE-ZERO-REVERSAL-TRANSFER OPEN, LEM-TC068-TAU-SINGLE-CONSTITUENT-REFLECTION-AGREEMENT OPEN, tc_programme_proved = False, rh_proved = False, global_energy_improvement_claimed = False).",
       "resolution": "TASK-TC-068 completed and ACCEPTED after triple independent Round 2 PASS verdicts on Commit 4 `f1f695430dd6acdb2093435f7614fac155b44429` from independent `math-auditor` (`INDEPENDENT_MATHEMATICAL_AUDIT_PASSED` / `ROUND_2_PASS`; revision-bound review `.agents/claims/reviews/TC-068-derivation-review.md` `LF = RAW` SHA-256 `68192c4fc1fe92c90ff9ed5dd8631056775cb35f4c5b969bcf3b29108860a825`), independent `tau-challenger` (`ROUND2_TAU_CHALLENGE_PASS`), and independent `num-verifier` (`Round 2 PASS`; `5/5` repository gates PASS including `check-fast` `EXIT=0`: `1,773 passed, 32 deselected, 0 failed`, `plan-canonical` `Dirty: False` `17/17 CURRENT` `871` theorems, `validate-artifacts --current` `508` certs `0` failures, `audit_claim_spec --cross-check-register`, and `test_harness_integrity.py` `9 passed`; frozen protocol Commit 1 `8a67c49e130de84eb1fbc75541310e3aed28f6e7`, Lean+Arb+reviews Commit 2 `49e5b32c0e7fce7a0f0f1c6d1348e9c193e105da`, clean `formal/build_report.json` Commit 3 `d10e8581f8c4f5642a5f81821615a65d4d3ca207` with `871` compiled Lean theorems across `50` formal sources, `0` sorry, `0` custom axioms, `report_hash = 39538f169ebeaa93489d649f127ff0fa3e1040df066f8224ac7deaab43b78472`, post-Commit-3 regenerated artifact `data/tc_tau_duality_single_constituent.json` LF SHA-256 `bd4e5c2c463fb330ac685384a8c1cef9eb25a13c11e54994230322ceb6a1d122` with `1,151/1,151` certified 256-bit Arb balls, `8/8` 5-channel budgets, `require_formal_build_report = True`, `present_in_formal_build_report = True`, `formal_build_report_hash_matches = True`, `42/42` fail-closed mutations, `278/278` verified review enclosures [`123` main + `155` appendix], `40` verified Lean `#L`-anchors, and `23/23` immutable upstream files untouched): Question I global/pre-summation tau selection (`PROVED_WITHIN_CONVENTION`, circle period irreducible vs. grade step base removable) separated cleanly from Question II single-constituent reflection agreement `LEM-TC068-TAU-SINGLE-CONSTITUENT-REFLECTION-AGREEMENT` = `OPEN`; `PRIMARY_OBLIGATION = OPEN`, `SUBGATE-TC-043A = OPEN`, `OBL-CT-001A = OPEN`, `LEM-TC067-SINGLE-ZERO-REVERSAL-TRANSFER = OPEN`, `tc_programme_proved = False`, `rh_proved = False`, `global_energy_improvement_claimed = False`."
+    },
+    {
+      "task_id": "TASK-TC-068R",
+      "epic_id": "EPIC-TC-042",
+      "priority": 97,
+      "objective": "Why Does zeta Require the Same tau in Its Arithmetic and Geometry? Pre-RH Arithmetic-Geometry Identity, Dual Continuum Relation, Algebraic Grade Challenge, and Single-Grade Coefficient Converse (TASK-TC-068R)",
+      "status": "AWAITING_INDEPENDENT_REVIEW",
+      "review_status": "AWAITING_ROUND2_SIGNOFF",
+      "open_implication": "Strictly enforcing STOP BEFORE RH (zero nontrivial zeros selected, zero 1/13 targeting, zero spectral norms), SUBGATE-TC-043A, OBL-CT-001A, LEM-TC067-SINGLE-ZERO-REVERSAL-TRANSFER, and LEM-TC068-TAU-SINGLE-CONSTITUENT-REFLECTION-AGREEMENT remain strictly OPEN (tc_programme_proved = False, rh_proved = False, global_energy_improvement_claimed = False, stop_before_rh_enforced = True). Within pre-RH foundations: (A) H(t) = sum_{n>=1} e^{-nt} = (e^t - 1)^{-1} unconditionally forces T_r = T_infty = tau and tau^2 = 24*zeta(2) without completed FE, Euler product, or transcendence (replacing geometric pole spacing by b > 0 gives mismatch (b/tau)^{2r} and prevents keeping both c_0 = -1/2 and +infty decay); (B1) F_a(z) = a^{-z}zeta(z) with R_a = 1/a uniquely fixes D(a) = tau/a (a*D(a) = tau, D(D(a)) = a) and even-Schwartz Tate-Poisson quotient L_a^{(f)}(1/2+h)/L_a^{(f_hat)}(1/2-h) = [D(a)/a]^h (width-c reuse distorts by c^{-h}; cycle conversion relocates tau into e^{-i*tau*v*nu} and zeta(1-z)/zeta(z) = 2*tau^{-z}*Gamma(z)*cos(tau*z/4)); (B2) on G = Qbar cap R, D-closure <=> tau in d(G) and dual-index uniqueness <=> ker(d) = {0}, but alpha-freedom (b = tau^2, K^* = 1/2 - K) preserves every pre-grade observable and d(G) = tau^G while Hamel countermodels (injective Galois-flip phi(sqrt(2)) = -sqrt(2) vs non-injective (7/3, -11/5)) break uniqueness on G\\Q without Cauchy regularity + index anchor d_1 = tau, G adds nothing over Q, and F_{d_K}(z) stays strictly separate term-by-term from analytic TC Z_tau(z, K) = zeta(z/tau^K) (earliest pre-RH gap); (C) single-grade Schwarz-Lemma / Herglotz converse forces w_n = 1 (all n >= 1), R = 1, and unique mu_nat independently of tau at any single a > 0 (every hypothesis strictly necessary via Challenges A-C mod 11/17, c_0 shift, w_1 < 1, finite edits; zero cross-grade-only restriction).",
+      "planned_calculation": "1) Record explicitly that external PDFs TC-068-review.pdf and TC-067-review.pdf were not supplied on disk while locking all 33/33 immutable upstream files (incl. 6 frozen TC-067/TC-068 repo reviews and legacy_claim_manifest.json). 2) Prove §1 (Assertion A) purely arithmetic M_r rational recurrences (linear + positive Riccati) and Liouville-Riccati homogeneity T_r = T_infty = sqrt(24*zeta(2)), independent contour/Liouville geometric partial fraction H(t) = 1/t - 1/2 + 2t*sum 1/(t^2+(k*tau)^2), b-spacing mismatch (b/tau)^{2r} & decaying Laplace separation, semigroup kernel uniqueness f(mt)=f(t)^m, f(0)=1, f'(0)=-1 => f(t)=e^{-t}, and alternative kernels (Gaussian, rescaled, algebraic). 3) Prove §2 (Assertion B1) no-grade-index dual D(a) = tau/a, finite-r necessity of R_a = 1/a, 3-way period/pole/lattice split, continuum L_a(1/2+h)/L_a(1/2-h) = [D(a)/a]^h (incl. removable poles h = +-1/2), width-c distortion vs paired angular FT, non-Gaussian even Schwartz (1+3v^2)e^{-v^2/2} <-> (4-3w^2)e^{-w^2/2}, and cycle conversion. 4) Prove §3 (Assertion B2) D-closure & ker(d) = {0} uniqueness, d^*_h = tau^h & alpha-freedom, rational rigidity vs Hamel countermodels (injective Galois-flip & non-injective (7/3, -11/5)) + Cauchy monotonicity uniqueness, b = tau^2, 2*tau, tau^tau (unconditional log_b(tau) not in G), complex (e^tau)^i = 1 & (e^{tau/3})^{3i} = 1, centred sqrt(tau)*b^{K-1/2}, strict termwise separation F_{d_K} vs Z_tau, and 6 verdicts. 5) Prove §4 (Assertion C) single-grade winding & 4-way distinction for 13/17, 1-grade rescaling extension, Challenges A-C (mod 11 & unseen mod 17 positive k=1 vs negative k=3 residues, all m_0..m_7 > 0 vs negative Hankel dets), full Schwarz-Lemma / Caratheodory coefficient converse w_n == 1 & necessity matrix, and tau-independence. 6) Freeze TC068R-TAU-CONSTITUENT-CONSERVATION-PROTOCOL-V1 at Commit 1 before fresh unseen evaluation, formalize 5 public Lean 4 theorems (20 public def, 876 total compiled theorems across 51 formal sources, 0 sorry, [propext, Classical.choice, Quot.sound] only, incl. full Mathlib complex-analysis Schwarz Lemma converse, clean formal/build_report.json Commit 3), certify 375 outward-rounded 256-bit Arb balls & 4 5-channel budgets (46 fail-closed mutations, default require_formal_build_report = True), verify 205/205 review tc-enclosure tags (80 main + 125 appendix) and 25 verified Lean #L-anchors with 0 bare circle-half tokens, and submit for Round 2 independent verification.",
+      "parent_subgate": "SUBGATE-TC-043A",
+      "secondary_obligation": "OBL-CT-001A",
+      "branch": "task/tc-068r-tau-constituent-conservation",
+      "dependencies": [
+        "TASK-TC-068"
+      ],
+      "deliverables": [
+        "data/tc_tau_constituent_conservation_protocol.json",
+        "formal/RiemannScope/TauConstituentConservation.lean",
+        "formal/build_report.json",
+        "tc/tau_constituent_conservation.py",
+        "data/tc_tau_constituent_conservation.json",
+        "tests/test_tc_tau_constituent_conservation.py",
+        "docs/reviews/TC_068R_TAU_ARITHMETIC_GEOMETRY_CONSERVATION.md",
+        "docs/reviews/TC_068R_CONTROLS_AND_CONVERSE_APPENDIX.md",
+        ".agents/claims/reviews/TC-068R-derivation-review.md"
+      ],
+      "provenance": {
+        "worktree_base_commit": "993ada6197d5011a42bcfa13fc9eacfe0fad9aa2",
+        "accepted_tc068_merge_commit": "993ada6197d5011a42bcfa13fc9eacfe0fad9aa2",
+        "immutable_legacy_baseline": "82643cafd605492233c6c1e992b78c2c30d45f13",
+        "protocol_id": "TC068R-TAU-CONSTITUENT-CONSERVATION-PROTOCOL-V1",
+        "protocol_registration_commit": "6bd1350ccd1bd98733d7cb2c6b87bbcb6c3f4931",
+        "protocol_sha256": "32d93a4aceeee6a166e4fa140ca26c1dd49d39087e2d78d31a90017eedbbed0b",
+        "protocol_file_lf_sha256": "f7f45c97f9bf9436a880d55c3cfe24ce627e12bcca5b32331edf16c5809f867e",
+        "formal_producing_git_commit": "bd15a4b803b560c8812aea3b94eac3105ba5c522",
+        "formal_build_report_commit": "005626197fd4a46cc550a82eaf4a3c870dc98fc0",
+        "formal_build_report_hash": "05c3100f6b21d08cebd2dbb9bbb95e93aed39cce5fa9937f7776e46525559cbf",
+        "formal_build_report_lf_sha256": "ad739444e8de50510fd2bc62d2d1727f092dd847ba1f4a88e27bdea288693afb",
+        "numerical_producing_git_commit": "005626197fd4a46cc550a82eaf4a3c870dc98fc0",
+        "artifact_lf_sha256": "4599a39c894ee81a32d416dd59d19804610ac846259ef4b32162b1fc59aefd11",
+        "producer_lf_sha256": "17d6c9f999927977a85ce5a20e8bc9f11e491caf23edbdaf48f64f821f91404b",
+        "tests_lf_sha256": "1e8610028158706b5e0e71149eb06386ba3500e5d115413e5f84510afcfef29e",
+        "lean_module_lf_sha256": "4f7d3eaf5e16f2e06aaf622725d57c33c9e9055ba5c75756604acdcb861a2d6f",
+        "independent_review_artifact": ".agents/claims/reviews/TC-068R-derivation-review.md",
+        "independent_reviewers": {
+          "math_auditor": "Round 1 PASS (Independent Bare Reconstruction, Protocol, Main Review, Appendix, Arb Suite, Lean 4, Pre-Commit-2 Sync); awaiting Round 2 sign-off on Commit 4",
+          "num_verifier": "Round 1 PASS (Protocol, zero-import 256-bit Arb + exact Fraction recomputation across all sections, 375 balls, 4 budgets); awaiting Round 2 sign-off & full repository gates on Commit 4",
+          "tau_challenger": "Round 1 PASS (Main Review, Appendix, Pre-Commit-2 Main & Appendix Syncs); awaiting Round 2 sign-off on Commit 4"
+        },
+        "compiled_lean_theorems": 876,
+        "certified_arb_balls": 375,
+        "error_budget_records": 4,
+        "verified_review_enclosure_tags": 205,
+        "verified_lean_anchors": 25,
+        "governance_flags": {
+          "stop_before_rh_enforced": true,
+          "parent_subgate_status": "OPEN",
+          "secondary_obligation_status": "OPEN",
+          "lem_tc067_status": "OPEN",
+          "lem_tc068_status": "OPEN",
+          "tc_programme_proved": false,
+          "rh_proved": false,
+          "global_energy_improvement_claimed": false
+        }
+      },
+      "acceptance_criterion": "All 33 immutable upstream files (TC-061..TC-068 accepted protocols/artifacts/historical reviews & legacy_claim_manifest.json 82643cafd605492233c6c1e992b78c2c30d45f13) preserved byte-for-byte unchanged; Commit 1 frozen TC-068R protocol (6bd1350ccd1bd98733d7cb2c6b87bbcb6c3f4931, canonical SHA-256 32d93a4aceeee6a166e4fa140ca26c1dd49d39087e2d78d31a90017eedbbed0b, 28/28 SEEN vs FRESH_UNSEEN disjointness) strictly precedes unseen evaluation; formal/RiemannScope/TauConstituentConservation.lean (4f7d3eaf5e16f2e06aaf622725d57c33c9e9055ba5c75756604acdcb861a2d6f) compiles 20 public def + 5 public theorems (incl. Mathlib Schwarz Lemma converse) + 22 private helpers with 0 sorry, 0 admit, [propext, Classical.choice, Quot.sound] only, and clean formal/build_report.json Commit 3 (005626197fd4a46cc550a82eaf4a3c870dc98fc0, 876 compiled theorems across 51 formal sources, report_hash 05c3100f6b21d08cebd2dbb9bbb95e93aed39cce5fa9937f7776e46525559cbf); post-Commit-3 regenerated data/tc_tau_constituent_conservation.json (4599a39c894ee81a32d416dd59d19804610ac846259ef4b32162b1fc59aefd11) certifies 375/375 256-bit Arb balls & 4/4 5-channel budgets (default require_formal_build_report = True, present_in_formal_build_report = True, formal_build_report_hash_matches = True, 46/46 fail-closed mutations); 205/205 TC-068R review enclosures (80/80 main + 125/125 appendix) and 25/25 verified Lean #L-anchors verified with 0 bare circle-half tokens; Round 2 independent math-auditor, num-verifier, and tau-challenger PASS plus all repository gates passing; strict STOP BEFORE RH & honest governance flags (SUBGATE-TC-043A OPEN, OBL-CT-001A OPEN, LEM-TC067-SINGLE-ZERO-REVERSAL-TRANSFER OPEN, LEM-TC068-TAU-SINGLE-CONSTITUENT-REFLECTION-AGREEMENT OPEN, tc_programme_proved = False, rh_proved = False, global_energy_improvement_claimed = False).",
+      "resolution": "AWAITING_INDEPENDENT_REVIEW (AWAITING_ROUND2_SIGNOFF on Commit 4): frozen protocol Commit 1 6bd1350ccd1bd98733d7cb2c6b87bbcb6c3f4931, Lean + Arb + synced reviews Commit 2 bd15a4b803b560c8812aea3b94eac3105ba5c522, clean formal/build_report.json Commit 3 005626197fd4a46cc550a82eaf4a3c870dc98fc0 (876 compiled theorems across 51 formal sources, report_hash 05c3100f6b21d08cebd2dbb9bbb95e93aed39cce5fa9937f7776e46525559cbf), and post-Commit-3 regenerated artifact data/tc_tau_constituent_conservation.json (LF 4599a39c894ee81a32d416dd59d19804610ac846259ef4b32162b1fc59aefd11, 375 certified Arb balls, 4 5-channel budgets, default require_formal_build_report = True, 46/46 fail-closed mutations, 205/205 verified review enclosures, 25/25 verified Lean #L-anchors, 33/33 immutable upstream files untouched) staged for Commit 4 and Round 2 audit; STOP BEFORE RH strictly enforced with SUBGATE-TC-043A, OBL-CT-001A, LEM-TC067-SINGLE-ZERO-REVERSAL-TRANSFER, and LEM-TC068-TAU-SINGLE-CONSTITUENT-REFLECTION-AGREEMENT remaining OPEN (tc_programme_proved = False, rh_proved = False, global_energy_improvement_claimed = False)."
     }
   ]
 }
