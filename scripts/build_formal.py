@@ -78,6 +78,7 @@ FORMAL_SOURCE_FILES = [
     "formal/RiemannScope/LimitSurvivalMonodromyBand.lean",
     "formal/RiemannScope/SameZeroGradeReversal.lean",
     "formal/RiemannScope/TauDualitySingleConstituent.lean",
+    "formal/RiemannScope/TauConstituentConservation.lean",
 ]
 
 

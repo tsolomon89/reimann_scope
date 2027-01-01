@@ -154,6 +154,7 @@ REQUIRED_FORMAL_SOURCES = [
     "formal/RiemannScope/LimitSurvivalMonodromyBand.lean",
     "formal/RiemannScope/SameZeroGradeReversal.lean",
     "formal/RiemannScope/TauDualitySingleConstituent.lean",
+    "formal/RiemannScope/TauConstituentConservation.lean",
 ]
 
 
